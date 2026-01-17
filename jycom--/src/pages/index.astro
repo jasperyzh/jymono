@@ -1,0 +1,89 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+import Button from "@/components/starwind/button/Button.astro";
+import { Icon } from "astro-icon/components";
+import { SITE_CONFIG } from "../consts";
+---
+
+<Layout title="Home" description={SITE_CONFIG.site.description}>
+  <!-- {isProduction && <script>window.location.href = "/coming-soon";</script>} -->
+
+  <main>
+    <section class="intro">
+      <header>
+        <h1>
+          <span>Learning.</span>
+          <span>Building.</span>
+          <span>Sharing.</span>
+        </h1>
+
+        <p class="lead">
+          I'm Jasper, a Full-Stack Developer and lifelong learner navigating the
+          intersection of technology, creativity.
+        </p>
+      </header>
+    </section>
+
+    <hr class="spacer" />
+
+    <section id="what-you-ll-find-here" class="container">
+      <div class="card-- texture-- card--2a">
+        <h2>What You'll Find Here</h2>
+        <p class="text-balance">
+          Here is where I share my professional portfolio, experiments, and
+          reflections on my craft.
+        </p>
+
+        <hr class="spacer" />
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 grid--">
+          <div class="card-- texture-- card--milk">
+            <Icon
+              name="bi:code-slash"
+              class="text-4xl mb-2 text-red dark:text-red"
+            />
+            <h3>Creative Code</h3>
+            <p>
+              Experiments and explorations at the intersection of code, art, and
+              design – bringing ideas to life visually.
+            </p>
+          </div>
+
+          <div class="card-- texture-- card--milk dark:card--red">
+            <Icon name="bi:book" class="text-4xl mb-2 text-blue" />
+            <h3>Blog</h3>
+            <p>
+              My collection of reflections on technology & learnings. My space
+              for sharing insights and managing knowledge & systems.
+            </p>
+          </div>
+
+          <div class="card-- texture-- card--milk dark:card--red">
+            <Icon name="bi:briefcase" class="text-4xl mb-2 text-yellow" />
+            <h3>Portfolio</h3>
+            <p>
+              A curated selection of professional full-stack web development
+              projects and impactful solutions I've built.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="spacer" />
+
+    <section id="contact" class="container">
+      <div class="card-- texture-- card--yellow max-w-2xl mx-auto">
+        <h2>Get in touch</h2>
+        <p class="text-balance">
+          Whether you're looking to collaborate, have a question, or just want
+          to say hi, I'd love to hear from you.
+        </p>
+        <Button href="mailto:jasper.yzh@gmail.com" variant="outline"
+          >Send Me a Message
+        </Button>
+      </div>
+    </section>
+  </main>
+</Layout>

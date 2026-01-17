@@ -1,0 +1,115 @@
+---
+import { getCollection } from "astro:content";
+import { slugify, getBlogFilename } from "@/util/util--blog";
+import { parseDateYYMMDD } from "@/util/util--date";
+
+import Layout from "@/layouts/Layout.astro";
+
+import Sidebar from "@/components/blog--category_list.astro";
+import CardPost from "@/components/blog--post_card.astro";
+import Pagination from "@/components/blog--pagination.astro";
+
+export const POSTS_PER_PAGE = 4;
+
+export async function getStaticPaths({ paginate }) {
+  try {
+    const allPosts = await getCollection("blog");
+    const publishedPosts = allPosts.filter((post) => !post.data.draft);
+
+    // If no posts, return empty array to avoid build errors
+    if (publishedPosts.length === 0) {
+      return [];
+    }
+
+    const tags = ["life", "art", "tech", "share"];
+
+    let paths = [];
+    tags.forEach((tag) => {
+      const tagPosts = publishedPosts
+        .filter((post) => post.data.tags?.includes(tag))
+        .sort((a, b) => {
+          const dateA = parseDateYYMMDD(a.data.pubDate || new Date());
+          const dateB = parseDateYYMMDD(b.data.pubDate || new Date());
+          return dateB.getTime() - dateA.getTime();
+        });
+
+      // Only create paths if there are posts for this tag
+      if (tagPosts.length > 0) {
+        const paginatedResult = paginate(tagPosts, {
+          params: { tag: slugify(tag) },
+          pageSize: POSTS_PER_PAGE,
+          props: {
+            tag,
+            allPosts: publishedPosts,
+          },
+        });
+        paths = paths.concat(paginatedResult);
+      }
+    });
+
+    return paths;
+  } catch (error) {
+    // If collection doesn't exist or is empty, return empty array
+    console.warn("Blog collection not available:", error);
+    return [];
+  }
+}
+
+const { page } = Astro.props;
+
+// Gracefully handle missing page or props
+if (!page || !page.props) {
+  return Astro.redirect("/blog", 301);
+}
+
+const { data: paginatedPosts, currentPage, lastPage: totalPages, url } = page;
+const { tag } = page.props || {};
+const allPosts = page.props?.allPosts || [];
+
+// If tag is missing, redirect to blog
+if (!tag) {
+  return Astro.redirect("/blog", 301);
+}
+
+const title = `Blog posts tagged with "${tag}"`;
+
+export const prerender = true;
+---
+
+<Layout>
+  <main>
+    <header>
+      <h1>{title}</h1>
+    </header>
+
+    <Sidebar activeTag={tag} />
+
+    <section id="posts" class="--posts-grid grid--">
+      {
+        paginatedPosts.map((post) => (
+          <CardPost
+            date={parseDateYYMMDD(post.data.pubDate || new Date())}
+            thumbnail={post.data.thumbnail || "/assets/images/placeholder.png"}
+            title={post.data.title}
+            description={post.data.description || "No description available"}
+            url={`/blog/${getBlogFilename(post)}`}
+          />
+        ))
+      }
+    </section>
+
+    <section id="pagination">
+      {
+        totalPages > 1 && (
+          <Pagination
+            prevUrl={url.prev}
+            nextUrl={url.next}
+            currentPage={currentPage}
+            totalPages={totalPages}
+            baseUrl={`/blog/tag/${slugify(tag)}`}
+          />
+        )
+      }
+    </section>
+  </main>
+</Layout>

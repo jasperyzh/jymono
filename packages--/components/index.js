@@ -1,0 +1,1 @@
+export { default as AntiScrap } from './AntiScrap.astro';

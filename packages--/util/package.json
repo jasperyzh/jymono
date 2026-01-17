@@ -1,0 +1,8 @@
+{
+  "name": "@jy/util",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "exports": {
+    ".": "./index.ts"
+  }
+}

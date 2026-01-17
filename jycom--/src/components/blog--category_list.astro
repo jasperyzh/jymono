@@ -1,0 +1,72 @@
+---
+/**
+ * Standardized Sidebar component for blog pages
+ * Displays a list of tags/categories with counts
+ */
+import { getAllTags, getAllPosts, slugify } from "@/util/util--blog";
+import Button from "@/components/starwind/button";
+
+export interface Props {
+  activeTag?: string;
+  baseUrl?: string;
+  // Optional pre-fetched data to avoid re-fetching if the page already has it
+  tags?: string[];
+  tagCounts?: Record<string, number>;
+  allItemsCount?: number;
+  formatTagUrl?: (tag: string) => string;
+}
+
+let {
+  activeTag = "",
+  baseUrl = "/blog",
+  tags,
+  tagCounts,
+  allItemsCount,
+  formatTagUrl,
+} = Astro.props;
+
+// If data not provided, fetch it
+if (!tags || !tagCounts || allItemsCount === undefined) {
+  const allTagsData = await getAllTags();
+  tags = Object.keys(allTagsData);
+  tagCounts = allTagsData;
+  const allPosts = await getAllPosts();
+  allItemsCount = allPosts.length;
+}
+
+if (!formatTagUrl) {
+  formatTagUrl = (tag: string) => `${baseUrl}/tag/${slugify(tag)}`;
+}
+---
+
+<aside class="page--aside">
+  <ul class="flex gap-2 lg:items-start flex-wrap">
+    <li>
+      <Button
+        size="sm"
+        href={baseUrl}
+        variant={activeTag === "" ? "default" : "outline"}
+      >
+        All ({allItemsCount})
+      </Button>
+    </li>
+    {
+      tags.map((tag) => (
+        <li>
+          <Button
+            size="sm"
+            href={formatTagUrl!(tag)}
+            variant={
+              activeTag && activeTag.toLowerCase() === tag.toLowerCase()
+                ? "default"
+                : "outline"
+            }
+          >
+            {tag.charAt(0).toUpperCase() + tag.slice(1)} ({tagCounts![tag] || 0}
+            )
+          </Button>
+        </li>
+      ))
+    }
+  </ul>
+</aside>

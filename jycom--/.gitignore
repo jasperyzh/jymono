@@ -1,0 +1,42 @@
+/exp--*
+/jy--*
+
+251112-exp--node.zip
+251113-jy--node.zip
+
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Example for Deno
+*.log
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# copied content
+# src/content/blog/
+
+.vercel
+*.zip
+
+# Assets: Symlink is used for local dev (auto-updates from Obsidian)
+# Files are committed for production builds. Use scripts/setup-assets.sh to switch.
+# Note: Git will track whatever exists (symlink or files), so run sync-assets.sh before committing

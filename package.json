@@ -1,0 +1,17 @@
+{
+  "name": "jy--monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "monorepo for all things jy",
+  "workspaces": [
+    "sMula--",
+    "exp--",
+    "jycom--",
+    "packages--/*"
+  ],
+  "scripts": {
+    "dev:exp": "npm run dev --workspace=exp",
+    "dev:smula": "npm run dev --workspace=sMula--",
+    "dev:jycom": "npm run dev --workspace=jy"
+  }
+}

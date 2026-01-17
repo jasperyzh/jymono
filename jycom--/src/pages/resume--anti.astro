@@ -1,0 +1,348 @@
+---
+// src/pages/resume.astro
+
+import "@/styles/tailwind--.css";
+import LayoutBase from "@/layouts/LayoutBase.astro";
+import { marked } from "marked";
+
+// Page 1 Content
+const p1MainMarkdown = `
+# John Doe
+<p class="role">Senior Frontend & Systems-Focused Developer</p>
+<p class="intro">Dedicated full‑stack web developer with 9+ years of experience spanning front‑end, back‑end, and full‑stack work. Strong track record in leading teams, improving SEO and performance, and taking projects from concept to launch.</p>
+<p class="intro mb-6">Currently deepening expertise in **local LLM workflows**, **Linux‑first environments**, and **systems thinking** to design lean, resilient, and automatable knowledge and delivery systems.</p>
+
+## Professional Experience
+
+### Web Developer — Fishermen Analytics Sdn. Bhd.
+<p class="meta">2016 – 2024</p>
+
+- Led a small team in building and maintaining multiple marketing and product sites, supporting campaigns and long‑term brand platforms.
+- Architected and implemented scalable frontends using modern JavaScript frameworks and static‑site tooling.
+- Improved performance and Core Web Vitals through refactors, lazy loading, asset optimization, and consistent SEO practices.
+- Mentored junior developers, ran code reviews, and introduced lightweight standards for branching, commits, and documentation.
+
+## Selected Project
+
+### Personal Portfolio & Writing Site
+<p class="meta">A personal site used to ship experiments, document learnings, and share tools.</p>
+
+- Built with Astro, TypeScript, and Tailwind CSS, optimized for fast loads and clear typography.
+- Includes small tools and visual experiments (generative art, creative coding, and productivity utilities).
+- Deployed on a modern edge platform with automated builds and previews for quick iteration.
+`;
+
+const p1SideMarkdown = `
+## Contact
+<div class="contact-list">
+    <div class="item">
+        <span class="label">Email</span>
+        <span class="value">john.doe@email.com</span>
+    </div>
+    <div class="item">
+        <span class="label">Phone</span>
+        <span class="value">(123) 456-7890</span>
+    </div>
+    <div class="item">
+        <span class="label">Website</span>
+        <span class="value">johndoe.dev</span>
+    </div>
+    <div class="item">
+        <span class="label">LinkedIn</span>
+        <span class="value">linkedin.com/in/johndoe</span>
+    </div>
+</div>
+
+## Technical Skills
+<div class="flex flex-wrap gap-1.5 mt-2">
+  <span class="tag">JavaScript</span>
+  <span class="tag">React</span>
+  <span class="tag">TypeScript</span>
+  <span class="tag">Node.js</span>
+  <span class="tag">Tailwind CSS</span>
+  <span class="tag">HTML5 & CSS3</span>
+</div>
+`;
+
+// Page 2 Content
+const p2MainMarkdown = `
+## Focus Areas
+
+- **Website Design & Development** – Builds responsive, user‑centric websites and applications with HTML, CSS, JavaScript, Astro, and WordPress, with an emphasis on performance and reliability.
+- **SEO & Analytics** – Led SEO improvements that pushed average site scores from ~50 to 80+%, using analytics to refine content and design decisions.
+- **Team Leadership & Delivery** – Led cross‑functional teams from discovery to launch; introduced simple systems and rituals that improved communication, predictability, and knowledge sharing.
+- **Project Management** – Managed end‑to‑end delivery for clients such as Yayasan Petronas, Petrosains, and Methodist College Kuala Lumpur, balancing constraints of scope, budget, and timelines.
+- **UI/UX Collaboration** – Partnered with designers to refine information architecture, navigation, and interaction patterns, improving user retention and conversion.
+- **Multimedia Support** – Contributed design, motion, and basic video editing to keep small teams shipping cohesive, multi‑channel work.
+
+## Learning & Deep Work Themes
+
+- **Local LLMs & AI‑Assisted Workflows** – Experimenting with local‑first LLM setups (no cloud dependency) to build small, composable tools that support ideation, refactoring, documentation, and personal knowledge work.
+- **Linux & Tooling** – Using Linux as a daily driver OS, with a focus on terminal‑first workflows, shell scripting, and lightweight automation that keeps projects reproducible and portable.
+- **Systems Thinking & Knowledge Architecture** – Designing simple, robust systems for documentation, note‑taking, and decision logs so individuals and teams can recover context quickly and avoid re‑learning the same lessons.
+
+## Ways of Working
+
+- **Simplicity & Essentialism** – Prefers small, composable solutions over heavy frameworks; focuses on what actually moves the needle for users and teams.
+- **Continuous Learning** – Treats each project as a learning loop; regularly captures lessons learned, refactors setups, and improves workflows.
+- **Problem‑Solving & Systems Thinking** – Approaches problems by mapping systems, constraints, and feedback loops instead of grabbing at isolated fixes.
+- **Documentation & Knowledge Management** – Designs note‑taking, docs, and project structures that make it easy to find decisions, context, and reusable patterns later.
+`;
+
+const p2SideMarkdown = `
+## Education
+
+### BA (Hons) Computer Games Design
+<span class="text-[9pt] text-grey">Teesside University, UK | 2009–2012</span>
+
+<div class="mb-4"></div>
+
+### Diploma Multimedia Design
+<span class="text-[9pt] text-grey">The One Academy, MY | 2006–2008</span>
+
+## Languages
+<ul class="list-none space-y-1 mt-2">
+<li class="text-[10pt] text-2a">English</li>
+<li class="text-[10pt] text-2a">Mandarin</li>
+<li class="text-[10pt] text-2a">Bahasa Malaysia</li>
+</ul>
+
+## Interests
+<p class="text-[9pt] text-2a leading-snug mt-2">
+DIY, learning, and exploring adjacent/emerging technologies around the web, tools for thought, and human‑scale automation.
+</p>
+`;
+
+const p1Main = marked.parse(p1MainMarkdown);
+const p1Side = marked.parse(p1SideMarkdown);
+const p2Main = marked.parse(p2MainMarkdown);
+const p2Side = marked.parse(p2SideMarkdown);
+---
+
+<LayoutBase title="Resume">
+  <div
+    id="resume-viewer"
+    class="bg-milk/50 min-h-screen py-8 print:p-0 flex flex-col items-center gap-8"
+  >
+    <!-- Page 1 -->
+    <div
+      class="resume-page bg-white shadow-2xl print:shadow-none relative overflow-hidden"
+    >
+      <!-- Top decoration bar -->
+      <div
+        class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-blue/90 to-blue/50 print:hidden"
+      >
+      </div>
+
+      <article
+        class="resume-grid h-full text-2a"
+        style="font-family: var(--default-font-family);"
+      >
+        <!-- Main Content -->
+        <main class="main-column">
+          <div set:html={p1Main} />
+        </main>
+
+        <!-- Sidebar -->
+        <aside class="side-column">
+          <div set:html={p1Side} />
+        </aside>
+      </article>
+
+      <!-- Footer Decoration P1 -->
+      <div
+        class="absolute bottom-4 right-6 text-[8pt] text-grey/40 font-mono print:hidden"
+      >
+        1 / 2
+      </div>
+    </div>
+
+    <!-- Page 2 -->
+    <div
+      class="resume-page bg-white shadow-2xl print:shadow-none relative overflow-hidden"
+    >
+      <article
+        class="resume-grid h-full text-2a"
+        style="font-family: var(--default-font-family);"
+      >
+        <!-- Main Content -->
+        <main class="main-column">
+          <!-- Continued Header -->
+          <div class="mb-6 pb-2 border-b border-grey/10">
+            <p
+              class="text-[9pt] uppercase tracking-widest text-grey/60 font-medium"
+            >
+              John Doe <span class="mx-2">•</span> Resume <span class="mx-2"
+                >•</span
+              > Page 2
+            </p>
+          </div>
+
+          <div set:html={p2Main} />
+        </main>
+
+        <!-- Sidebar -->
+        <aside class="side-column">
+          <div set:html={p2Side} />
+        </aside>
+      </article>
+
+      <!-- Footer Decoration P2 -->
+      <div
+        class="absolute bottom-4 right-6 text-[8pt] text-grey/40 font-mono print:hidden"
+      >
+        2 / 2
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @reference "@/styles/tailwind--.css";
+
+    /* A4 Dimensions */
+    .resume-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 12mm 10mm; /* Clean margins */
+    }
+
+    /* Grid Layout */
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px; /* Specific width for sidebar usually looks better than % on A4 */
+      gap: 2rem;
+    }
+    .main-column {
+      padding-right: 1.5rem;
+      border-right: 1px solid #0000000d; /* Very subtle divider */
+    }
+    .side-column {
+      padding-left: 0.5rem;
+    }
+
+    /* Typography & Styling */
+    article {
+      /* Base font size for A4 readability (usually 9-11pt) */
+      font-size: 10pt;
+      line-height: 1.5;
+
+      h1 {
+        @apply text-3xl font-bold text-2a mb-2;
+        font-family: var(--font-display);
+        line-height: 1;
+      }
+      .role {
+        @apply text-[11pt] font-medium tracking-wide uppercase text-grey/90 mb-2;
+      }
+      .intro {
+        @apply text-[9.5pt] text-grey leading-relaxed max-w-none mb-2;
+      }
+
+      h2 {
+        @apply text-[9pt] font-bold tracking-[0.12em] uppercase border-b border-blue/20 pb-1 mb-3 mt-6 text-grey;
+        font-family: var(--default-font-family);
+      }
+
+      /* First h2 in a column shouldn't have huge top margin */
+      main > div > h2:first-child,
+      aside > div > h2:first-child {
+        margin-top: 0;
+      }
+
+      h3 {
+        @apply text-[11pt] font-bold text-2a mb-0.5;
+        font-family: var(--font-display);
+      }
+
+      .meta {
+        @apply text-[9pt] text-blue/80 font-medium mb-2 italic;
+      }
+
+      p {
+        @apply mb-2;
+      }
+
+      ul {
+        @apply list-disc list-outside ml-3 space-y-1 mb-3;
+      }
+      li {
+        @apply text-[9.5pt] text-2a leading-snug pl-1;
+      }
+
+      /* Sidebar Specifics */
+      .contact-list {
+        @apply flex flex-col gap-2.5;
+      }
+      .contact-list .item {
+        @apply flex flex-col;
+      }
+      .contact-list .label {
+        @apply text-[8pt] font-bold text-blue uppercase tracking-wider mb-0;
+        line-height: 1.2;
+      }
+      .contact-list .value {
+        @apply text-[9.5pt] text-2a;
+        word-break: break-all;
+      }
+
+      .tag {
+        @apply bg-blue/5 text-blue text-[8pt] font-semibold px-2 py-0.5 rounded border border-transparent print:border-grey/20 inline-block;
+      }
+
+      strong {
+        @apply font-semibold text-2a;
+      }
+
+      /* Links */
+      a {
+        @apply text-inherit no-underline;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background: white;
+      }
+
+      #resume-viewer {
+        display: block;
+        padding: 0;
+        margin: 0;
+        background: white;
+        min-height: auto;
+      }
+
+      .resume-page {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .resume-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      /* Enhance contrast for print */
+      .text-grey {
+        color: #444;
+      }
+      .bg-blue\/5 {
+        background-color: #f4f4f4 !important;
+        color: #000 !important;
+        border-color: #ddd !important;
+      }
+      /* Remove border right on print if desired, but helps structure. Keeping it light. */
+    }
+  </style>
+</LayoutBase>
