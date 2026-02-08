@@ -1,7 +1,6 @@
 {
   "version": "5",
   "specifiers": {
-    "npm:@astrojs/cloudflare@^12.6.10": "12.6.10_astro@5.16.11__vite@6.4.1___picomatch@4.0.3__zod@3.25.76_@cloudflare+workers-types@4.20251111.0",
     "npm:@astrojs/sitemap@^3.6.0": "3.6.0",
     "npm:@astrojs/vue@5": "5.1.3_astro@5.16.11__vite@6.4.1___picomatch@4.0.3__zod@3.25.76_vue@3.5.24_vite@6.4.1__picomatch@4.0.3",
     "npm:@iconify-json/bi@^1.2.6": "1.2.6",
@@ -4228,13 +4227,13 @@
       "jycom--": {
         "packageJson": {
           "dependencies": [
-            "npm:@astrojs/cloudflare@^12.6.10",
             "npm:@astrojs/sitemap@^3.6.0",
             "npm:@astrojs/vue@5",
             "npm:@iconify-json/bi@^1.2.6",
             "npm:@iconify-json/tabler@^1.2.23",
             "npm:@jy/components@*",
             "npm:@jy/layouts@*",
+            "npm:@jy/styles@*",
             "npm:@jy/util@*",
             "npm:@supabase/supabase-js@^2.39.0",
             "npm:@tabler/icons@^3.35.0",

@@ -6,10 +6,16 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-  PaginationEllipsis
-} from "@/components/starwind/pagination";
+  PaginationEllipsis,
+} from "@jy/components";
 
-const { prevUrl, nextUrl, currentPage, totalPages, baseUrl = "/blog" } = Astro.props;
+const {
+  prevUrl,
+  nextUrl,
+  currentPage,
+  totalPages,
+  baseUrl = "/blog",
+} = Astro.props;
 
 // Calculate page numbers to display
 const displayPages: number[] = [];
@@ -32,49 +38,64 @@ for (let i = startPage; i <= endPage; i++) {
 <PaginationRoot>
   <PaginationContent>
     <PaginationItem>
-      <PaginationPrevious href={prevUrl || "#"} class={!prevUrl ? "opacity-50 pointer-events-none" : ""}>
+      <PaginationPrevious
+        href={prevUrl || "#"}
+        class={!prevUrl ? "opacity-50 pointer-events-none" : ""}
+      >
         Newer
       </PaginationPrevious>
     </PaginationItem>
 
-    {startPage > 1 && (
-      <>
-        <PaginationItem>
-          <PaginationLink href={baseUrl}>1</PaginationLink>
-        </PaginationItem>
-        {startPage > 2 && (
+    {
+      startPage > 1 && (
+        <>
           <PaginationItem>
-            <PaginationEllipsis />
+            <PaginationLink href={baseUrl}>1</PaginationLink>
           </PaginationItem>
-        )}
-      </>
-    )}
+          {startPage > 2 && (
+            <PaginationItem>
+              <PaginationEllipsis />
+            </PaginationItem>
+          )}
+        </>
+      )
+    }
 
-    {displayPages.map((page) => (
-      <PaginationItem>
-        <PaginationLink 
-          href={page === 1 ? baseUrl : `${baseUrl}/${page}`}
-          isActive={page === currentPage}>
-          {page}
-        </PaginationLink>
-      </PaginationItem>
-    ))}
-
-    {endPage < totalPages && (
-      <>
-        {endPage < totalPages - 1 && (
-          <PaginationItem>
-            <PaginationEllipsis />
-          </PaginationItem>
-        )}
+    {
+      displayPages.map((page) => (
         <PaginationItem>
-          <PaginationLink href={`${baseUrl}/${totalPages}`}>{totalPages}</PaginationLink>
+          <PaginationLink
+            href={page === 1 ? baseUrl : `${baseUrl}/${page}`}
+            isActive={page === currentPage}
+          >
+            {page}
+          </PaginationLink>
         </PaginationItem>
-      </>
-    )}
+      ))
+    }
+
+    {
+      endPage < totalPages && (
+        <>
+          {endPage < totalPages - 1 && (
+            <PaginationItem>
+              <PaginationEllipsis />
+            </PaginationItem>
+          )}
+          <PaginationItem>
+            <PaginationLink href={`${baseUrl}/${totalPages}`}>
+              {totalPages}
+            </PaginationLink>
+          </PaginationItem>
+        </>
+      )
+    }
 
     <PaginationItem>
-      <PaginationNext href={nextUrl || "#"} class={!nextUrl ? "opacity-50 pointer-events-none" : ""}>
+      <PaginationNext
+        href={nextUrl || "#"}
+        class={!nextUrl ? "opacity-50 pointer-events-none" : ""}
+      >
         Older
       </PaginationNext>
     </PaginationItem>

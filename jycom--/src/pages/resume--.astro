@@ -2,7 +2,7 @@
 // src/pages/resume.astro
 
 import "@/styles/tailwind--.css";
-import LayoutBase from "@/layouts/LayoutBase.astro";
+import Layout from "@/layouts/Layout.astro";
 import { marked } from "marked";
 
 // const content = marked.parse(markdown);
@@ -94,7 +94,7 @@ const asideContent = marked.parse(`
 `);
 ---
 
-<LayoutBase title="Resume">
+<Layout title="Resume">
   <div id="resume-container" class="bg-milk p-4 sm:p-8 print:p-0">
     <div
       class="mx-auto bg-white print:shadow-none"
@@ -119,7 +119,6 @@ const asideContent = marked.parse(`
             </aside>
           </div>
         </div>
-
       </article>
     </div>
   </div>
@@ -217,4 +216,4 @@ const asideContent = marked.parse(`
       }
     }
   </style>
-</LayoutBase>
+</Layout>

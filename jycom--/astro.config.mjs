@@ -3,8 +3,6 @@ import { defineConfig } from "astro/config";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import cloudflare from "@astrojs/cloudflare";
-
 import tailwindcss from "@tailwindcss/vite";
 
 import sitemap from "@astrojs/sitemap";
@@ -15,8 +13,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // https://astro.build/config
 export default defineConfig({
-  output: "server", // Hybrid mode: mostly static with some server endpoints
-  adapter: cloudflare(),
+  output: "static",
   site: "https://jasperyong.com",
   // markdown: {
   //   syntaxHighlight: "prism",
@@ -41,10 +38,11 @@ export default defineConfig({
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),
+        "@/util": path.resolve(__dirname, "../packages--/util"),
       },
     },
     build: {
-    
+
       // Minify output
       minify: "esbuild",
       // Reduce chunk size warnings threshold

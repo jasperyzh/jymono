@@ -1,56 +1,73 @@
 ---
-import "@/styles/tailwind--.css";
+import "@/tailwind--.css";
 
-import LayoutBase from "./LayoutBase.astro";
+import Head from "./Head.astro";
 import SiteHeader from "./SiteHeader.astro";
 import SiteFooter from "./SiteFooter.astro";
 
-import Darkmode from "@/components/DarkMode.astro";
-import BackToTop from "@/components/BackToTop.astro";
-import HotkeyManager from "@/components/HotkeyManager.astro";
+// import Darkmode from "@/components/DarkMode.astro";
+import { DarkMode } from "@jy/components";
+import { BackToTop } from "@jy/components";
+// import HotkeyManager from "@/components/HotkeyManager.astro";
+
+import { HotkeyManager } from "@jy/components";
 
 interface Props {
   title?: string | undefined;
   description?: string | undefined;
+  image?: string;
   empty_canvas?: boolean;
 }
 
-const { title, description, empty_canvas = false } = Astro.props as Props;
+const {
+  title,
+  description,
+  image,
+  empty_canvas = false,
+} = Astro.props as Props;
 ---
 
-<LayoutBase title={title} description={description}>
-  {
-    empty_canvas ? (
-      <>
-        <Darkmode show_button={false} />
-        <HotkeyManager />
-      </>
-    ) : (
-      <SiteHeader>
-        <Darkmode show_button={false} />
-        <HotkeyManager />
-      </SiteHeader>
-    )
-  }
+<html lang="en" class="transition-theme">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <Head title={title} description={description} />
+  </head>
+  <body>
+    {
+      empty_canvas ? (
+        <>
+          <DarkMode show_button={false} />
+          <HotkeyManager />
+        </>
+      ) : (
+        <SiteHeader>
+          <DarkMode show_button={false} />
+          <HotkeyManager />
+        </SiteHeader>
+      )
+    }
 
-  <slot />
+    <slot />
 
-  {
-    !empty_canvas && (
-      <SiteFooter>
-        <div class="flex flex-col gap-2">
-          <BackToTop />
-          <button id="custom-theme-toggle" class="btn--toggle">
-            Toggle Theme
-          </button>
-        </div>
-      </SiteFooter>
-    )
-  }
-</LayoutBase>
-
+    {
+      !empty_canvas && (
+        <SiteFooter>
+          <div class="flex flex-col gap-2">
+            <BackToTop />
+            <button id="custom-theme-toggle" class="btn--toggle">
+              Toggle Theme
+            </button>
+          </div>
+        </SiteFooter>
+      )
+    }
+  </body>
+</html>
 <style is:global>
   body {
+    min-height: 100vh;
+    height: 100%;
     display: grid;
     grid-template-rows: 100px 1fr auto;
     grid-template-columns: 1fr;
@@ -94,7 +111,7 @@ const { title, description, empty_canvas = false } = Astro.props as Props;
         },
         true,
         {},
-        true
+        true,
       );
       window.hotkeyManager.register(
         "2",
@@ -104,7 +121,7 @@ const { title, description, empty_canvas = false } = Astro.props as Props;
         },
         true,
         {},
-        true
+        true,
       );
       window.hotkeyManager.register(
         "3",
@@ -114,7 +131,7 @@ const { title, description, empty_canvas = false } = Astro.props as Props;
         },
         true,
         {},
-        true
+        true,
       );
       window.hotkeyManager.register(
         "4",
@@ -124,7 +141,7 @@ const { title, description, empty_canvas = false } = Astro.props as Props;
         },
         true,
         {},
-        true
+        true,
       );
       window.hotkeyManager.register(
         "]",
@@ -136,7 +153,7 @@ const { title, description, empty_canvas = false } = Astro.props as Props;
         },
         true,
         {},
-        true
+        true,
       );
       // Add more console hotkeys here:
       // window.hotkeyManager.register('2', 'Action 2', () => { ... }, true, {}, true);

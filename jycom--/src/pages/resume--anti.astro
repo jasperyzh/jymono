@@ -2,7 +2,7 @@
 // src/pages/resume.astro
 
 import "@/styles/tailwind--.css";
-import LayoutBase from "@/layouts/LayoutBase.astro";
+import Layout from "@/layouts/Layout.astro";
 import { marked } from "marked";
 
 // Page 1 Content
@@ -119,7 +119,7 @@ const p2Main = marked.parse(p2MainMarkdown);
 const p2Side = marked.parse(p2SideMarkdown);
 ---
 
-<LayoutBase title="Resume">
+<Layout title="Resume">
   <div
     id="resume-viewer"
     class="bg-milk/50 min-h-screen py-8 print:p-0 flex flex-col items-center gap-8"
@@ -345,4 +345,4 @@ const p2Side = marked.parse(p2SideMarkdown);
       /* Remove border right on print if desired, but helps structure. Keeping it light. */
     }
   </style>
-</LayoutBase>
+</Layout>

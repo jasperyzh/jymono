@@ -3,18 +3,16 @@
   "type": "module",
   "version": "1.0.1",
   "scripts": {
-    "dev": "astro dev",
-    "setup": "bash scripts/setup-assets.sh",
-    "postinstall": "bash scripts/setup-assets.sh",
-    "prebuild": "bash scripts/ensure-assets.sh",
+    "dev": "bash scripts/dev.sh && astro dev",
+    "setup": "bash scripts/dev.sh",
+    "prebuild": "bash scripts/prebuild.sh",
     "build": "astro build",
-    "postbuild": "bash scripts/postbuild-assetsignore.sh",
+    "postbuild": "bash scripts/postbuild.sh",
     "preview": "astro preview",
     "astro": "astro",
-    "sync-assets": "bash scripts/sync-assets.sh"
+    "sync": "bash scripts/prebuild.sh"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^12.6.10",
     "@astrojs/sitemap": "^3.6.0",
     "@astrojs/vue": "^5.0.0",
     "@supabase/supabase-js": "^2.39.0",
@@ -34,6 +32,7 @@
     "vue": "^3.5.23",
     "@jy/components": "*",
     "@jy/layouts": "*",
+    "@jy/styles": "*",
     "@jy/util": "*"
   },
   "devDependencies": {

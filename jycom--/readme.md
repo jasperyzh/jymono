@@ -2,6 +2,69 @@
 
 > Personal website and blog built with Astro.js, featuring a portfolio, blog posts (synced from Obsidian), interactive components, and custom documentation. The site serves as both a professional showcase and a platform for sharing technical knowledge.
 
+## Content Management System — ObsidianNote
+
+This blog uses **Obsidian** as the primary content management system. All blog posts, toolstack documentation, and assets are authored in an Obsidian vault and automatically synced to the project.
+
+### How It Works
+
+**Source of Truth:**
+- All content lives in the Obsidian vault at `~/Documents/Journal__/jycom--/`
+- Blog posts: `~/Documents/Journal__/jycom--/draft--/`, `~/Documents/Journal__/jycom--/portfolio--/`, etc.
+- Toolstack docs: `~/Documents/Journal__/jycom--/toolstack--/`
+- Assets: `~/Documents/Journal__/jycom--/assets--/`
+
+**Workflow:**
+
+1. **Local Development (`npm run dev`):**
+   - Automatically creates **symlinks** from the project to your Obsidian vault:
+     - `src/content/blog` → `~/Documents/Journal__/jycom--/`
+     - `src/content/toolstack` → `~/Documents/Journal__/jycom--/toolstack--/`
+     - `public/assets/assets--` → `~/Documents/Journal__/jycom--/assets--/`
+   - **Benefit:** Edit files in Obsidian, see changes instantly in the dev server (live reload)
+
+2. **Production Build (`npm run build`):**
+   - Automatically **copies** files from Obsidian vault into the repository
+   - Creates directories if they don't exist (for CI/CD environments)
+   - Builds the static site with all synced content
+   - Creates `.assetsignore` file for Cloudflare Pages deployment
+
+**Manual Sync (Optional):**
+```bash
+npm run sync-assets  # Copy files from Obsidian to repo (for committing to git)
+```
+
+### Environment Configuration
+
+The scripts use the `JOURNAL_BASE_PATH` environment variable to locate your Obsidian vault:
+```bash
+# Default location
+JOURNAL_BASE_PATH=/home/matsu/Documents/Journal__
+
+# Override in .env if needed
+JOURNAL_BASE_PATH=/custom/path/to/vault
+```
+
+### Directory Mapping
+
+| Obsidian Vault | Project Directory | Purpose |
+|:---------------|:------------------|:--------|
+| `jycom--/draft--/`, `jycom--/portfolio--/` | `src/content/blog/` | Blog post markdown files (flexible folder structure) |
+| `jycom--/toolstack--/` | `src/content/toolstack/` | Toolstack documentation |
+| `jycom--/assets--/` | `public/assets/assets--/` | Images, videos, attachments |
+
+**Note:** The blog collection includes all markdown files from any folder inside `jycom--/`, except `toolstack--/` and `archived--/`. This gives you flexibility to organize content in Obsidian however you prefer.
+
+### Benefits
+
+- ✅ **Single source of truth** for all content
+- ✅ **Rich editing experience** in Obsidian with live preview, plugins, and keyboard shortcuts
+- ✅ **Instant feedback** during development (symlinks)
+- ✅ **Version control friendly** (sync files before committing)
+- ✅ **CI/CD compatible** (automatic directory creation during builds)
+
+
+
 ## Core Philosophy (KISE Framework)
 
 **Keep It Simple, Essential (KISE)** - Actively identify non-essentials and remove them.
@@ -105,7 +168,7 @@ export const GET: APIRoute = async ({ request }) => {
 │   ├── components/            # UI components
 │   │   ├── starwind/          # Starwind UI component library (Badge, Button, Card, Input, Label, Pagination, Select, Switch)
 │   │   └── ...                # Project-specific components (VoiceRecorder, blog components, tools, etc.)
-│   ├── layouts/               # Base page layouts (Layout.astro, LayoutBase.astro, SiteHeader.astro, SiteFooter.astro)
+│   ├── layouts/               # Base page layouts (Layout.astro, Layout.astro, SiteHeader.astro, SiteFooter.astro)
 │   ├── pages/                 # Site pages
 │   │   ├── blog/              # Blog pages (index, pagination, tag pages)
 │   │   ├── exp--practices/    # Experiment pages and practices

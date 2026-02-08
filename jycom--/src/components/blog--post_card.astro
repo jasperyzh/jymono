@@ -5,20 +5,19 @@
 
 // import CardComponent from "./CardComponent.astro";
 
-import { formatDateYYMMDD } from "@/util/util--date";
+import { formatDateYYMMDD } from "@jy/util";
 import { slugify } from "@/util/util--blog";
-import { Badge } from "@/components/starwind/badge";
 import type { HTMLAttributes } from "astro/types";
-
 import {
+  Badge,
   Card,
   CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/starwind/card";
-import { Button } from "@/components/starwind/button";
+  Button,
+} from "@jy/components";
 
 export interface CardProps extends HTMLAttributes<"div"> {
   /** Post title */

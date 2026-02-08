@@ -8,7 +8,7 @@
  * const githubUrl = SITE_CONFIG.social.github;
  */
 
-import type { SiteConfig } from "@/types";
+import type { SiteConfig } from "@/index";
 
 const JOURNAL_BASE_PATH = import.meta.env.JOURNAL_BASE_PATH;
 
@@ -18,11 +18,11 @@ const JOURNAL_BASE_PATH = import.meta.env.JOURNAL_BASE_PATH;
 export const ASSETS_PATH = {
   // basePath: "/assets",
   // Use symlink path if JOURNAL_BASE_PATH is set (local dev), otherwise use synced content (CI/CD)
-  blog: JOURNAL_BASE_PATH 
-    ? `${JOURNAL_BASE_PATH}/Share__/blog--` 
+  blog: JOURNAL_BASE_PATH
+    ? `${JOURNAL_BASE_PATH}/jycom--`
     : "src/content/blog",
-  toolstack: JOURNAL_BASE_PATH 
-    ? `${JOURNAL_BASE_PATH}/Share__/toolstack--` 
+  toolstack: JOURNAL_BASE_PATH
+    ? `${JOURNAL_BASE_PATH}/jycom--/toolstack--`
     : "src/content/toolstack",
   images: "/assets/assets--",
   // logos: "/assets",
@@ -75,7 +75,7 @@ export function getFilename(urlOrString?: string | URL) {
   // Note: If no parameter is provided, this will use import.meta.url from consts.ts
   // To get the filename of the calling file, pass import.meta.url as parameter
   const urlToUse = urlOrString || import.meta.url;
-  
+
   if (!urlToUse) return "";
   const url = typeof urlToUse === "string" ? new URL(urlToUse) : urlToUse;
   const filename = url.pathname.split("/").pop() || "";
