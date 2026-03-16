@@ -25,7 +25,3 @@ export type {
   CardStyleProps,
   PaginationProps,
 } from "./components";
-
-
-
-

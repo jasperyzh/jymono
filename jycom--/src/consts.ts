@@ -29,25 +29,10 @@ export const ASSETS_PATH = {
   // fonts: "/assets/fonts",
 } as const;
 
-// Optional: Helper to get full asset URL
-/* export function getAssetUrl(
-  category: keyof typeof ASSETS_CONFIG,
-  filename: string
-): string {
-  const base = ASSETS_CONFIG[category] || ASSETS_CONFIG.basePath;
-  return `${base}/${filename}`;
-} */
 
 export const SITE_CONFIG: SiteConfig = {
   site: {
-    year: new Date().getFullYear(),
     title: "JasperYong.com",
-    description:
-      "A portfolio site of Jasper's work. Based in KL, Malaysia. Currently Freelancing around town.",
-    resumeLink: "", // "/241009-resume.pdf"
-  },
-  landing: {
-    title: "Learning\\\\NonStop",
     description:
       "A portfolio site of Jasper's work. Based in KL, Malaysia. Currently Freelancing around town.",
   },
@@ -63,29 +48,63 @@ export const SITE_CONFIG: SiteConfig = {
 };
 
 
-
 /**
- * Extract filename from import.meta.url and remove extension
- * Handles URL encoding (e.g., %20 for spaces)
- * @param {string|URL} [urlOrString] - Optional URL or URL string to extract filename from. If not provided, uses import.meta.url from the calling context.
- * @returns {string} Filename without extension, URL-decoded
+ * Site configuration type definitions
+ * Defines the structure for site-wide configuration
  */
-export function getFilename(urlOrString?: string | URL) {
-  // Use provided URL or fall back to import.meta.url
-  // Note: If no parameter is provided, this will use import.meta.url from consts.ts
-  // To get the filename of the calling file, pass import.meta.url as parameter
-  const urlToUse = urlOrString || import.meta.url;
-
-  if (!urlToUse) return "";
-  const url = typeof urlToUse === "string" ? new URL(urlToUse) : urlToUse;
-  const filename = url.pathname.split("/").pop() || "";
-  // Remove .astro extension if present
-  const withoutExt = filename.replace(/\.astro$/, "");
-  // Decode URL-encoded characters (e.g., %20 -> space)
-  try {
-    return decodeURIComponent(withoutExt);
-  } catch (e) {
-    // If decoding fails, return as-is (might already be decoded)
-    return withoutExt;
-  }
+export interface SiteConfig {
+  site: {
+    title: string;
+    description: string;
+  };
+  social: {
+    facebook: string;
+    instagram: string;
+    linkedin: string;
+    github: string;
+  };
+  blog: {
+    posts_per_page: number;
+  };
+}
+export interface SEOConfig {
+  title: string;
+  description: string;
+  image?: string;
+  url?: string;
+}
+/**
+ * Blog-related type definitions
+ * Centralizes all blog post, category, and tag types
+ */
+export interface BlogPost {
+  title: string;
+  description?: string;
+  pubDate: Date;
+  modDate?: Date;
+  tags?: string[];
+  category?: string;
+  thumbnail?: string;
+  draft?: boolean;
+}
+export interface BlogPostMeta {
+  id: string;
+  slug: string;
+  url: string;
+}
+export interface Category {
+  name: string;
+  slug: string;
+  count: number;
+}
+export interface Tag {
+  name: string;
+  slug: string;
+  count: number;
+}
+export interface BlogStats {
+  totalPosts: number;
+  totalCategories: number;
+  totalTags: number;
+  lastUpdated: Date;
 }

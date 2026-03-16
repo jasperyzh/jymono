@@ -1,9 +1,6 @@
 import { defineCollection, z } from "astro:content";
-
 import { file, glob } from "astro/loaders"; // Not available with legacy API
-
 import { UtilDate } from "@jy/util";
-
 import { ASSETS_PATH } from "./consts";
 
 // Define blog collection
@@ -53,16 +50,4 @@ const blog = defineCollection({
   }),
 });
 
-// Load toolstack markdown files from external journal directory
-const toolstack = defineCollection({
-  loader: glob({
-    pattern: "*.md",
-    base: ASSETS_PATH.toolstack, //JOURNAL_SHARE_PATH=/home/matsu/Documents/Journal__
-  }),
-  schema: z.object({
-    title: z.string().optional(),
-    hidden: z.number().default(0),
-  }),
-});
-
-export const collections = { blog, toolstack };
+export const collections = { blog };

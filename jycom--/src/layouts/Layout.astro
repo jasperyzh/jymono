@@ -5,26 +5,38 @@ import Head from "./Head.astro";
 import SiteHeader from "./SiteHeader.astro";
 import SiteFooter from "./SiteFooter.astro";
 
-// import Darkmode from "@/components/DarkMode.astro";
 import { DarkMode } from "@jy/components";
 import { BackToTop } from "@jy/components";
-// import HotkeyManager from "@/components/HotkeyManager.astro";
-
 import { HotkeyManager } from "@jy/components";
+
+import { SITE_CONFIG } from "@/consts";
+
+import { Button } from "@jy/components";
+
+const socialLinks = [
+  {
+    platform: "instagram",
+    href: SITE_CONFIG.social.instagram,
+    icon: "mdi:instagram",
+  },
+  // { platform: "facebook", href: SITE_CONFIG.social.facebook, icon: "mdi:facebook" },
+  // { platform: "linkedin", href: SITE_CONFIG.social.linkedin, icon: "mdi:linkedin" },
+  {
+    platform: "github",
+    href: SITE_CONFIG.social.github,
+    icon: "mdi:github",
+  },
+];
+
+const todayYear = SITE_CONFIG.site.year;
 
 interface Props {
   title?: string | undefined;
   description?: string | undefined;
   image?: string;
-  empty_canvas?: boolean;
 }
 
-const {
-  title,
-  description,
-  image,
-  empty_canvas = false,
-} = Astro.props as Props;
+const { title, description, image } = Astro.props as Props;
 ---
 
 <html lang="en" class="transition-theme">
@@ -34,34 +46,82 @@ const {
     <Head title={title} description={description} />
   </head>
   <body>
-    {
-      empty_canvas ? (
-        <>
+    <header class="site--header">
+      <nav class="flex justify-between" aria-label="Main navigation">
+        <a href="/" aria-label="Home">
+          <img
+            src="/assets/logo-jy-yellow.svg"
+            alt="Logo JY"
+            width="48"
+            height="48"
+          />
+        </a>
+
+        <ol class="nav-links flex justify-end items-center gap-4">
+          <li>
+            <a class="close-menu md:hidden" aria-label="Close menu">
+              <!-- <Icon name="bi:x-lg" class="text-4xl" /> -->
+            </a>
+          </li>
+          <li><a href="/blog">blog>></a></li>
+
           <DarkMode show_button={false} />
           <HotkeyManager />
-        </>
-      ) : (
-        <SiteHeader>
-          <DarkMode show_button={false} />
-          <HotkeyManager />
-        </SiteHeader>
-      )
-    }
+        </ol>
+      </nav>
+    </header>
 
     <slot />
 
-    {
-      !empty_canvas && (
-        <SiteFooter>
-          <div class="flex flex-col gap-2">
-            <BackToTop />
-            <button id="custom-theme-toggle" class="btn--toggle">
-              Toggle Theme
-            </button>
-          </div>
-        </SiteFooter>
-      )
-    }
+    <footer class="site--footer noise-- bg-2a py-12">
+      <div class="flex flex-col gap-2">
+        <BackToTop />
+        <button id="custom-theme-toggle" class="btn--toggle">
+          Toggle Theme
+        </button>
+      </div>
+      <!-- <div class="container card-- texture-- card--greylight">
+    
+    
+    <div class="grid-- grid--content_sidebar">
+      <div>
+        <p class="text-4xl font-body font-medium tracking-tighter select-none">
+          Get in touch @
+        </p>
+
+
+        <ul class="flex flex-row space-x-1 my-4">
+          {
+            socialLinks.map((link) => (
+              <Button
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${link.platform} link`}
+                variant="ghost"
+              >
+                {/* <Icon name={`bi:${link.platform}`} class="w-8 h-8" /> */}
+              </Button>
+            ))
+          }
+        </ul>
+        <hr class="my-8" />
+
+
+        <p class="text-xs my-4">
+          © {todayYear} jasperyong.com
+        </p>
+      </div>
+      <div class="justify-self-end  ">
+        <slot />
+      </div>
+    </div>
+  </div> -->
+
+      <p class="text-xs my-4 text-center text-milk mx-auto">
+        © {todayYear} jasperyong.com
+      </p>
+    </footer>
   </body>
 </html>
 <style is:global>
