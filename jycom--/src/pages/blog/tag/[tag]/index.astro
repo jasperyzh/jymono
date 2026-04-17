@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import { slugify, getBlogFilename } from "@/util/util--blog";
+import { slugify, getBlogFilename } from "@/util--blog";
 import { parseDateYYMMDD } from "@jy/util";
 
 import Layout from "@/layouts/Layout.astro";
@@ -11,8 +11,14 @@ import Pagination from "@/components/blog--pagination.astro";
 import { POSTS_PER_PAGE } from "./[page].astro";
 
 export async function getStaticPaths() {
-  const tags = ["life", "art", "tech", "share"];
-  return tags.map((tag) => ({
+  const allPosts = await getCollection("blog");
+  const publishedPosts = allPosts.filter((post) => !post.data.draft);
+  
+  // Extract all unique tags from published posts
+  const allTags = publishedPosts.flatMap((post) => post.data.tags || []);
+  const uniqueTags = [...new Set(allTags)];
+  
+  return uniqueTags.map((tag) => ({
     params: { tag: slugify(tag) },
     props: { tag },
   }));

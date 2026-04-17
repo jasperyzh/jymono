@@ -1,0 +1,33 @@
+# Jasper Yong - Personal Website & Blog (jycom--)
+
+> This file is intended for LLMs and AI Agents (like OpenCode, Cursor, Continue) to understand the project structure, conventions, and context immediately.
+
+## 1. Project Overview
+- **Type**: Personal website, portfolio, and blog.
+- **Framework**: Astro.js (v5+), Vue 3 (for complex interactive components only), Vanilla JS.
+- **Styling**: Classless/Semantic CSS primary, Tailwind CSS v4 for layout utilities.
+- **Content Source**: Obsidian.md vault (symlinked during dev, copied during build).
+
+## 2. Core Philosophy (KISE)
+**KISE: Keep It Simple, Essential**
+1. **Vanilla-First**: Use Vanilla JS whenever possible. Avoid UI frameworks unless absolutely necessary (e.g., use Vue only for the Contact Form).
+2. **Colocation**: Logic, template, and styles stay inside a single `.astro` or `.vue` file.
+3. **Classless-CSS Philosophy**: Prioritize semantic HTML elements (`h1`, `p`, `button`) for base styling. Use Tailwind utilities primarily for layouts and rare overrides.
+4. **Golden Ratio (GR)**: Use the `--GR` (1.618) token for spacing, typography scaling, and layout distributions.
+
+## 3. Directory Structure
+- `src/pages/`: Astro routing. Each file is a feature or page.
+- `src/components/`: Reusable Astro/Vue components.
+- `src/layouts/`: Base page wrappers.
+- `src/tailwind--base.css`: Project-agnostic foundation.
+- `src/tailwind--.css`: Personal design layer and tokens.
+
+## 4. Coding Conventions
+- **Naming**: 
+  - Utility and config files use double-dash: `util--blog.ts`, `tailwind--.css`.
+  - Date prefixes format: `YYMMDD-client-project_name--additional_details`.
+- **CSS Variants**: Prefer data attributes over class modifiers (e.g., `data-variant="red"` instead of `.card--red`).
+
+## 5. Agentic Workflows
+- Check `guide--learning_agentic_coding.md` in the root folder for testing and collaboration protocols.
+- Use `node verify--browser_logs.js` to run a headless Playwright instance that pipes browser `console.log` to the CLI for debugging.

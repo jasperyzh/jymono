@@ -1,0 +1,4583 @@
+---
+// 250807 - nice rellax page 
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout>
+  <script
+    is:inline
+    src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.js"
+  ></script>
+  <script
+    is:inline
+    src="https://cdnjs.cloudflare.com/ajax/libs/flickity/2.1.2/flickity.pkgd.js"
+  ></script>
+  <script
+    is:inline
+    src="https://unpkg.com/flickity-bg-lazyload@1/bg-lazyload.js"></script>
+  <script
+    is:inline
+    src="https://cdnjs.cloudflare.com/ajax/libs/rellax/1.6.2/rellax.js"
+  ></script>
+  <script
+    is:inline
+    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.0.1/TweenMax.min.js"
+  ></script>
+
+  <div id="top">
+    <header class="header header--top rellax" data-rellax-speed="-4">
+      <div class="wrap header__wrap">
+        <button
+          type="button"
+          class="header__menu header__menu--top"
+          data-mobile-menu-button="top"
+        >
+          <span class="header__menu-line header__menu-line--01"></span>
+          <span class="header__menu-line header__menu-line--02"></span>
+          <span class="header__menu-line header__menu-line--03"></span>
+          <span class="header__menu-line header__menu-line--04"></span>
+        </button>
+
+        <nav class="nav" data-nav>
+          <a href="#about" class="nav__link" data-nav-link>About</a>
+          <a href="#practice-areas" class="nav__link" data-nav-link
+            >Practice Areas</a
+          >
+          <a href="#people" class="nav__link" data-nav-link>People</a>
+          <a href="#news" class="nav__link" data-nav-link>News</a>
+          <a href="#contact" class="nav__link" data-nav-link>Connect</a>
+        </nav>
+
+        <a href="#top" class="logo logo--top" title="Envoy">
+          <svg width="36px" height="36px" viewBox="0 0 36 36">
+            <g
+              class="Page-1"
+              stroke="none"
+              stroke-width="1"
+              fill="none"
+              fill-rule="evenodd"
+            >
+              <g
+                class="Homepage-Copy-2"
+                transform="translate(-2044.000000, -70.000000)"
+                fill="#333333"
+              >
+                <g
+                  class="Navigation"
+                  transform="translate(481.000000, 0.000000)"
+                >
+                  <path
+                    d="M1563,106 L1599,106 L1599,70 L1563,70 L1563,106 Z M1575.09497,76.4705656 L1586.90503,76.4705656 L1586.90503,80.7827837 L1579.40637,80.7827837 L1579.40637,85.843891 L1584.5619,85.843891 L1584.5619,90.156109 L1579.40637,90.156109 L1579.40637,95.2176233 L1586.90503,95.2176233 L1586.90503,99.5294344 L1575.09497,99.5294344 L1575.09497,76.4705656 Z"
+                    class="Square-Logo"
+                    fill="#fff"></path>
+                </g>
+              </g>
+            </g>
+          </svg>
+
+          <div class="logo__text">
+            <svg width="94px" height="70px" viewBox="0 0 94 70">
+              <g
+                class="Page-1"
+                stroke="none"
+                stroke-width="1"
+                fill="none"
+                fill-rule="evenodd"
+              >
+                <g
+                  class="Homepage-Copy_062518"
+                  transform="translate(-1262.000000, -123.000000)"
+                  fill="#FFFFFF"
+                >
+                  <path
+                    d="M1354.74,130.9 C1354.74,134.92 1351.6,138.04 1347.6,138.04 C1343.64,138.04 1340.5,134.88 1340.5,130.92 C1340.5,126.96 1343.64,123.8 1347.62,123.8 C1351.6,123.8 1354.74,126.94 1354.74,130.9 Z M1353.62,130.94 C1353.62,127.48 1350.98,124.76 1347.6,124.76 C1344.3,124.76 1341.6,127.52 1341.6,130.94 C1341.6,134.36 1344.26,137.08 1347.6,137.08 C1350.94,137.08 1353.62,134.34 1353.62,130.94 Z M1351.98,129.58 L1349.72,129.9 C1349.36,129.04 1348.78,128.7 1347.78,128.7 C1346.38,128.7 1345.46,129.58 1345.46,130.92 C1345.46,132.26 1346.34,133.14 1347.72,133.14 C1348.7,133.14 1349.4,132.72 1349.7,131.98 L1351.9,132.4 C1351.3,134.2 1349.76,135.22 1347.66,135.22 C1345.02,135.22 1343.16,133.44 1343.16,130.92 C1343.16,128.42 1345.1,126.62 1347.78,126.62 C1349.92,126.62 1351.52,127.74 1351.98,129.58 Z M1319.42,145.04 L1314.42,145.04 L1314.42,156 L1309.34,156 L1309.34,145.04 L1304.32,145.04 L1304.32,141.88 L1319.42,141.88 L1319.42,145.04 Z M1337.14,156 L1332.02,156 L1332.02,150.58 L1325.84,150.58 L1325.84,156 L1320.76,156 L1320.76,141.88 L1325.86,141.88 L1325.86,147.02 L1332.02,147.02 L1332.02,141.88 L1337.14,141.88 L1337.14,156 Z M1354.62,156 L1339.54,156 L1339.54,141.88 L1354.44,141.88 L1354.44,145.04 L1344.6,145.04 L1344.6,147.36 L1353.7,147.36 L1353.7,150.54 L1344.6,150.54 L1344.6,152.8 L1354.62,152.8 L1354.62,156 Z M1281.7,174 L1266.62,174 L1266.62,159.88 L1281.52,159.88 L1281.52,163.04 L1271.68,163.04 L1271.68,165.36 L1280.78,165.36 L1280.78,168.54 L1271.68,168.54 L1271.68,170.8 L1281.7,170.8 L1281.7,174 Z M1299.22,174 L1295.02,174 L1288.32,166.44 L1288.32,174 L1283.32,174 L1283.32,159.88 L1287.5,159.88 L1294.24,167.32 L1294.24,159.88 L1299.22,159.88 L1299.22,174 Z M1317.72,159.88 L1311.28,174 L1306.58,174 L1300.18,159.88 L1305.48,159.88 L1308.92,168.4 L1312.42,159.88 L1317.72,159.88 Z M1336.88,166.88 C1336.88,168.14 1336.62,170.98 1333.76,172.92 C1333.02,173.42 1332.3,173.76 1331.46,174 C1330.64,174.24 1329.4,174.48 1327.4,174.48 C1324.4,174.48 1322.58,173.82 1321.44,173.14 C1321.06,172.92 1320.36,172.46 1319.66,171.62 C1318.16,169.8 1318.1,167.96 1318.1,167.06 C1318.1,163.5 1320,161.72 1321.16,160.94 C1322.36,160.12 1324.08,159.4 1327.24,159.36 C1327.88,159.36 1328.5,159.36 1329.14,159.42 C1332.88,159.72 1334.62,161.2 1335.6,162.6 C1336.06,163.28 1336.88,164.74 1336.88,166.88 Z M1331.68,166.92 C1331.68,165.12 1330.92,163.98 1330.4,163.52 C1330.2,163.32 1329.72,162.96 1329.04,162.72 C1328.68,162.6 1328.3,162.5 1327.54,162.5 C1326.88,162.5 1326.34,162.56 1325.72,162.82 C1324.06,163.52 1323.3,165.22 1323.3,166.94 C1323.3,167.2 1323.32,167.92 1323.58,168.66 C1324.42,171.18 1326.7,171.36 1327.56,171.36 C1327.8,171.36 1328.7,171.36 1329.46,171.02 C1331.04,170.32 1331.68,168.52 1331.68,166.92 Z M1355.18,159.88 L1348.78,169.8 L1348.78,174 L1343.76,174 L1343.76,169.8 L1337.28,159.88 L1343.18,159.88 L1346.26,165.5 L1349.34,159.88 L1355.18,159.88 Z M1280.68,192 L1276.3,192 L1276.3,190.44 C1275.98,190.74 1275.76,190.96 1275.02,191.36 C1274.1,191.86 1272.72,192.42 1270.32,192.42 C1269.42,192.42 1266.96,192.36 1264.82,190.7 C1264.04,190.1 1263.6,189.52 1263.4,189.2 C1262.96,188.56 1262.26,187.14 1262.26,185.12 C1262.26,184.18 1262.38,182 1264.14,180.08 C1265.46,178.66 1267.76,177.24 1272.04,177.24 C1272.56,177.24 1275.4,177.28 1277.46,178.28 C1278.22,178.66 1278.68,179.06 1278.92,179.3 C1279.28,179.62 1279.62,180 1279.86,180.4 C1280.02,180.64 1280.22,181.12 1280.22,181.12 L1275.22,181.66 C1274.74,181.14 1273.86,180.42 1272.12,180.42 C1271.68,180.42 1270.4,180.44 1269.28,181.24 C1268.64,181.7 1267.46,182.86 1267.46,184.98 C1267.46,185.42 1267.5,186.74 1268.4,187.78 C1269.22,188.76 1270.58,189.2 1271.84,189.2 C1274.12,189.2 1275.48,187.92 1275.84,187.12 C1275.86,187.08 1275.9,186.9 1275.94,186.74 L1272.26,186.74 L1272.26,183.54 L1280.68,183.54 L1280.68,192 Z M1299.12,192 L1293.54,192 L1290.62,186.86 L1287.94,186.86 L1287.94,192 L1282.86,192 L1282.86,177.88 L1293.26,177.88 C1295.16,177.88 1296.98,178.02 1298.12,179.82 C1298.38,180.24 1298.84,181.08 1298.84,182.36 C1298.84,183.02 1298.7,184.9 1296.92,185.88 C1296.58,186.08 1296.32,186.18 1295.6,186.36 L1299.12,192 Z M1293.8,182.38 C1293.8,182.26 1293.78,181.94 1293.58,181.66 C1293.24,181.16 1292.68,181.08 1292.14,181.08 L1287.94,181.08 L1287.94,183.68 L1291.74,183.68 C1292.7,183.68 1293.2,183.56 1293.52,183.18 C1293.78,182.86 1293.8,182.54 1293.8,182.38 Z M1318.56,184.88 C1318.56,186.14 1318.3,188.98 1315.44,190.92 C1314.7,191.42 1313.98,191.76 1313.14,192 C1312.32,192.24 1311.08,192.48 1309.08,192.48 C1306.08,192.48 1304.26,191.82 1303.12,191.14 C1302.74,190.92 1302.04,190.46 1301.34,189.62 C1299.84,187.8 1299.78,185.96 1299.78,185.06 C1299.78,181.5 1301.68,179.72 1302.84,178.94 C1304.04,178.12 1305.76,177.4 1308.92,177.36 C1309.56,177.36 1310.18,177.36 1310.82,177.42 C1314.56,177.72 1316.3,179.2 1317.28,180.6 C1317.74,181.28 1318.56,182.74 1318.56,184.88 Z M1313.36,184.92 C1313.36,183.12 1312.6,181.98 1312.08,181.52 C1311.88,181.32 1311.4,180.96 1310.72,180.72 C1310.36,180.6 1309.98,180.5 1309.22,180.5 C1308.56,180.5 1308.02,180.56 1307.4,180.82 C1305.74,181.52 1304.98,183.22 1304.98,184.94 C1304.98,185.2 1305,185.92 1305.26,186.66 C1306.1,189.18 1308.38,189.36 1309.24,189.36 C1309.48,189.36 1310.38,189.36 1311.14,189.02 C1312.72,188.32 1313.36,186.52 1313.36,184.92 Z M1337.12,185.28 C1337.12,187.2 1337.18,189.2 1335.62,190.66 C1334.4,191.8 1332.36,192.5 1328.78,192.5 C1328.44,192.5 1327.08,192.5 1325.84,192.34 C1325.36,192.28 1322.46,191.94 1321.14,189.94 C1320.36,188.76 1320.4,187.4 1320.4,186.94 L1320.4,177.88 L1325.44,177.88 L1325.44,185.9 C1325.44,186.92 1325.52,187.82 1326.34,188.56 C1327.22,189.36 1328.44,189.36 1328.78,189.36 C1329.06,189.36 1330.32,189.34 1331.16,188.62 C1331.52,188.3 1331.7,187.92 1331.76,187.78 C1332.06,187.14 1332.08,186.5 1332.08,185.82 L1332.08,177.88 L1337.12,177.88 L1337.12,185.28 Z M1355.08,182.38 C1355.08,183.06 1355,184.94 1353.28,186.08 C1351.92,187 1349.96,187.02 1348.42,187.02 L1344.6,187.02 L1344.6,192 L1339.56,192 L1339.56,177.88 L1349.24,177.88 C1349.72,177.88 1350.22,177.88 1350.7,177.92 C1352.36,178.02 1353.78,178.42 1354.58,180.02 C1354.8,180.48 1355.08,181.2 1355.08,182.38 Z M1350.02,182.46 C1350.02,182.1 1349.9,181.86 1349.84,181.74 C1349.5,181.14 1348.88,181.08 1348.28,181.08 L1344.6,181.08 L1344.6,183.84 L1347.9,183.84 C1348.48,183.84 1348.76,183.84 1349.04,183.76 C1349.66,183.6 1350.02,183.12 1350.02,182.46 Z"
+                    class="©-THE-ENVOY-GROUP"></path>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <figure class="bg__items" data-page-bgs></figure>
+
+    <figure class="mobile-menu__bg" data-mobile-menu-bg></figure>
+
+    <nav class="nav mobile-menu" data-mobile-menu>
+      <a href="#about" class="nav__link mobile-menu__link" data-mobile-menu-link
+        >About</a
+      >
+      <a
+        href="#practice-areas"
+        class="nav__link mobile-menu__link"
+        data-mobile-menu-link>Practice Areas</a
+      >
+      <!-- <a href="#people" class="nav__link mobile-menu__link" data-mobile-menu-link>People</a> -->
+      <a href="#news" class="nav__link mobile-menu__link" data-mobile-menu-link
+        >News</a
+      >
+      <a
+        href="#contact"
+        class="nav__link mobile-menu__link"
+        data-mobile-menu-link>Connect</a
+      >
+    </nav>
+
+    <main>
+      <div class="fixed-container">
+        <div class="wrap">
+          <a id="#btn-scroll" href="#about" class="btn-scroll">Scroll</a>
+          <a id="#btn-top" href="#hero" class="btn-top">Go to top</a>
+        </div>
+      </div>
+      <section class="hero" id="hero" data-scroll-item-bg="#0830FF">
+        <div class="hero__info" data-scroll-item>
+          <h1 class="title hero__title">
+            Built to <br class="hero__title-br--small" />Build <br
+              class="hero__title-br--medium"
+            />What <br class="hero__title-br--small" />Comes Next.
+          </h1>
+
+          <p class="copy hero__copy">
+            The Envoy Group combines world-class strategy, design and technology
+            expertise to create a more connected future for our partners.
+          </p>
+        </div>
+
+        <figure class="hero__bg"></figure>
+      </section>
+
+      <header class="header header-scroll" data-header-scroll>
+        <div class="wrap header__wrap header-scroll__wrap">
+          <button
+            type="button"
+            class="header__menu"
+            data-mobile-menu-button="scroll"
+          >
+            <span class="header__menu-line header__menu-line--01"></span>
+            <span class="header__menu-line header__menu-line--02"></span>
+            <span class="header__menu-line header__menu-line--03"></span>
+            <span class="header__menu-line header__menu-line--04"></span>
+          </button>
+
+          <nav class="nav nav-scroll" data-nav-scroll>
+            <a
+              href="#about"
+              class="nav__link nav-scroll__link"
+              data-nav-scroll-link>About</a
+            >
+            <a
+              href="#practice-areas"
+              class="nav__link nav-scroll__link"
+              data-nav-scroll-link>Practice Areas</a
+            >
+            <a
+              href="#people"
+              class="nav__link nav-scroll__link"
+              data-nav-scroll-link>People</a
+            >
+            <a
+              href="#news"
+              class="nav__link nav-scroll__link"
+              data-nav-scroll-link>News</a
+            >
+            <a
+              href="#contact"
+              class="nav__link nav-scroll__link"
+              data-nav-scroll-link>Connect</a
+            >
+          </nav>
+
+          <a href="/" class="logo" title="Envoy">
+            <svg width="36px" height="36px" viewBox="0 0 36 36">
+              <g
+                class="Page-1"
+                stroke="none"
+                stroke-width="1"
+                fill="none"
+                fill-rule="evenodd"
+              >
+                <g
+                  class="Homepage-Copy-2"
+                  transform="translate(-2044.000000, -70.000000)"
+                  fill="#333333"
+                >
+                  <g
+                    class="Navigation"
+                    transform="translate(481.000000, 0.000000)"
+                  >
+                    <path
+                      d="M1563,106 L1599,106 L1599,70 L1563,70 L1563,106 Z M1575.09497,76.4705656 L1586.90503,76.4705656 L1586.90503,80.7827837 L1579.40637,80.7827837 L1579.40637,85.843891 L1584.5619,85.843891 L1584.5619,90.156109 L1579.40637,90.156109 L1579.40637,95.2176233 L1586.90503,95.2176233 L1586.90503,99.5294344 L1575.09497,99.5294344 L1575.09497,76.4705656 Z"
+                      class="Square-Logo"
+                      fill="#fff"></path>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <section
+        class="company"
+        id="about"
+        data-scroll-item-bg="#151515"
+        data-scroll-item-bg-test="url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1)"
+        data-scrolling-up-show-nav
+      >
+        <div class="section wrap" data-scroll-item>
+          <h2 class="title company__title company__title--large">
+            A modern design &amp; innovation company.
+          </h2>
+
+          <p class="copy company__copy company__copy--large">
+            We build brands, create experiences, launch products and help
+            leaders navigate change across the whole human experience.
+          </p>
+        </div>
+
+        <article class="companies" data-scroll-item>
+          <h3 class="companies__title" data-scroll-item>Our Companies</h3>
+
+          <ol class="companies__items">
+            <li class="companies__item" data-scroll-item>
+              <figure class="companies__media">
+                <div class="companies__image-wrap">
+                  <div
+                    class="companies__image"
+                    style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-drummond.jpg)"
+                  >
+                  </div>
+                </div>
+
+                <figcaption class="companies__info">
+                  <strong class="companies__name"> Bulldog Drummond</strong>
+
+                  <p class="companies__copy">
+                    A strategic &amp; design consultancy focusing on brands and
+                    the people who lead them.
+
+                    <span class="companies__location"
+                      >San Diego, California</span
+                    >
+                  </p>
+
+                  <a href="//bulldogdrummond.com" class="companies__url"
+                    >bulldogdrummond.com</a
+                  >
+                </figcaption>
+              </figure>
+            </li>
+
+            <li class="companies__item" data-scroll-item>
+              <figure class="companies__media">
+                <div class="companies__image-wrap">
+                  <div
+                    class="companies__image"
+                    style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1.jpg)"
+                  >
+                  </div>
+                </div>
+
+                <figcaption class="companies__info">
+                  <strong class="companies__name"> Leviathan</strong>
+
+                  <p class="companies__copy">
+                    An experience consultancy focusing on the intersection of
+                    physical and digital.
+
+                    <span class="companies__location">Chicago, Illinois</span>
+                  </p>
+
+                  <a href="//lvthn.com" class="companies__url">lvthn.com</a>
+                </figcaption>
+              </figure>
+            </li>
+
+            <li class="companies__item" data-scroll-item>
+              <figure class="companies__media">
+                <div class="companies__image-wrap">
+                  <div
+                    class="companies__image"
+                    style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1.jpg)"
+                  >
+                  </div>
+                </div>
+
+                <figcaption class="companies__info">
+                  <strong class="companies__name"> Envoy</strong>
+
+                  <p class="companies__copy">
+                    A full-service design and innovation consultancy focusing on
+                    brands, commerce, and product design.
+
+                    <span class="companies__location">Irvine, California</span>
+                  </p>
+
+                  <a href="//weareenvoy.com" class="companies__url"
+                    >weareenvoy.com</a
+                  >
+                </figcaption>
+              </figure>
+            </li>
+          </ol>
+        </article>
+
+        <h2 class="title company__title" data-scroll-item>
+          Integrated offering. <br />Specialized expertise.
+        </h2>
+
+        <p class="copy company__copy company__copy--medium" data-scroll-item>
+          The Envoy Group is a purpose-built collection of creative
+          consultancies that takes an end-to-end approach. Individually, each
+          consultancy represents a deep domain experience in a specialized
+          discipline &#8212; while united as a group, we believe the holistic
+          impact that we can have on our clients’ businesses and across their
+          customers’ lives can be exponentially&nbsp;greater.
+        </p>
+      </section>
+
+      <section
+        class="section wwd"
+        id="practice-areas"
+        data-scroll-item-bg="#fff"
+        data-scroll-item
+      >
+        <div class="wrap wwd__wrap">
+          <div class="wwd__col">
+            <h2 class="title title--large wwd__title">What we do.</h2>
+
+            <p class="wwd__label">Our Practice Areas</p>
+
+            <ol class="wwd__items">
+              <li class="wwd__item">
+                <a class="wwd__link" href="#showcase-1">Brand</a>
+              </li>
+              <li class="wwd__item">
+                <a class="wwd__link" href="#showcase-2">Digital Products</a>
+              </li>
+              <li class="wwd__item">
+                <a class="wwd__link" href="#showcase-3">Digital Platforms</a>
+              </li>
+              <li class="wwd__item">
+                <a class="wwd__link" href="#showcase-4">Mobile</a>
+              </li>
+              <li class="wwd__item">
+                <a class="wwd__link" href="#showcase-5">Commerce</a>
+              </li>
+              <li class="wwd__item">
+                <a class="wwd__link" href="#showcase-6">Connected Spaces</a>
+              </li>
+              <li class="wwd__item">
+                <a class="wwd__link" href="#showcase-7">People &amp; Culture</a>
+              </li>
+              <li class="wwd__item">
+                <a class="wwd__link" href="#showcase-8">Data &amp; Insights</a>
+              </li>
+            </ol>
+          </div>
+
+          <div class="wwd__col wwd__col--snippet">
+            <div class="wwd__info">
+              <strong class="wwd__info__title"
+                >Strategy through Execution.</strong
+              >
+
+              <p class="wwd__info__copy">
+                An end-to-end offering that responds directly to the modern
+                consumer.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section showcases">
+        <figure class="showcase" id="showcase-1" data-scroll-item>
+          <div class="wrap showcase__wrap">
+            <div class="image-carousel showcase__media showcase__col">
+              <div
+                class="image-carousel__image showcase__image showcase__image--portrait"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-yes.jpg)"
+              >
+              </div>
+              <div
+                class="image-carousel__image showcase__image showcase__image--portrait"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-planet.jpg)"
+              >
+              </div>
+              <div
+                class="image-carousel__image showcase__image showcase__image--portrait"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1.jpg)"
+              >
+              </div>
+              <div
+                class="image-carousel__image showcase__image showcase__image--portrait"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1.jpg)"
+              >
+              </div>
+            </div>
+
+            <div class="showcase__info showcase__col">
+              <div class="showcase__info-wrap">
+                <strong class="title showcase__title">Brand.</strong>
+
+                <p class="showcase__copy">
+                  Today’s brands must be centered around the consumer. We help
+                  companies make meaningful relationships by identifying and
+                  articulating their mission in inspiring, compelling and
+                  sometimes, provocative ways. We set-up companies for growth
+                  through smart structures and flexible frameworks.
+                </p>
+
+                <ol class="showcase__items">
+                  <li class="showcase__item">
+                    Brand Positioning &amp; Messaging
+                  </li>
+                  <li class="showcase__item">
+                    Brand Identity &amp; Visual Design Systems
+                  </li>
+                  <li class="showcase__item">
+                    Product Innovation &amp; Packaging Design
+                  </li>
+                  <li class="showcase__item">
+                    Advertising &amp; Communications
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="showcase" id="showcase-2" data-scroll-item>
+          <div class="wrap showcase__wrap">
+            <div class="image-carousel showcase__media showcase__col">
+              <div
+                class="image-carousel__image showcase__image"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1)"
+              >
+              </div>
+              <div
+                class="image-carousel__image showcase__image"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1)"
+              >
+              </div>
+            </div>
+
+            <div class="showcase__info showcase__col">
+              <div class="showcase__info-wrap">
+                <strong class="title showcase__title"
+                  >Digital <br />Products.</strong
+                >
+
+                <p class="showcase__copy">
+                  Good design is good business. We help companies design and
+                  build human-centered products that consumers love and have the
+                  ability to create a true exchange of value. Our collaborative
+                  approach enables orginzations to adopt a culture of innovation
+                  and promotes planning for the future, today.
+                </p>
+
+                <ol class="showcase__items">
+                  <li class="showcase__item">Product Strategy &amp; Roadmap</li>
+                  <li class="showcase__item">
+                    User Experience &amp; Visual Design
+                  </li>
+                  <li class="showcase__item">IoT &amp; Connected Devices</li>
+                  <li class="showcase__item">
+                    Rapid Prototyping &amp; User Testing
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="showcase" id="showcase-3" data-scroll-item>
+          <div class="wrap showcase__wrap">
+            <div class="showcase__media image-carousel showcase__col">
+              <div
+                class="showcase__image image-carousel__image showcase__image--portrait"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-tender-greens-01.jpg)"
+              >
+              </div>
+              <div
+                class="showcase__image image-carousel__image showcase__image--portrait"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-tender-greens-02.jpg)"
+              >
+              </div>
+              <div
+                class="showcase__image image-carousel__image showcase__image--portrait"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-elo-01.jpg)"
+              >
+              </div>
+              <div
+                class="showcase__image image-carousel__image showcase__image--portrait"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-elo-02.jpg)"
+              >
+              </div>
+            </div>
+
+            <div class="showcase__info showcase__col">
+              <div class="showcase__info-wrap">
+                <strong class="title showcase__title"
+                  >Digital <br />Platforms.</strong
+                >
+
+                <p class="showcase__copy">
+                  Technology is rooted in everything we do. We help companies
+                  build digital platforms and technology that are the core of
+                  their businesses. We’re focused on helping our partners
+                  leverage technology to fuel growth, enable next-generation
+                  services, uncover new business models and whatever comes next.
+                </p>
+
+                <ol class="showcase__items">
+                  <li class="showcase__item">UX &amp; UI Design</li>
+                  <li class="showcase__item">
+                    System Architecture, Frontend &amp; Backend Development
+                  </li>
+                  <li class="showcase__item">
+                    Multiplatform Apps (Web, Mobile, TV)
+                  </li>
+                  <li class="showcase__item">
+                    Content Management Systems &amp; Localization
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="showcase" id="showcase-4" data-scroll-item>
+          <div class="wrap showcase__wrap">
+            <div class="showcase__media image-carousel showcase__col">
+              <div
+                class="showcase__image image-carousel__image showcase__image--portrait"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1.jpg)"
+              >
+              </div>
+              <div
+                class="showcase__image image-carousel__image showcase__image--portrait"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1.jpg)"
+              >
+              </div>
+              <div
+                class="showcase__image image-carousel__image showcase__image--portrait"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1.jpg)"
+              >
+              </div>
+              <div
+                class="showcase__image image-carousel__image showcase__image--portrait"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1.jpg)"
+              >
+              </div>
+            </div>
+
+            <div class="showcase__info showcase__col">
+              <div class="showcase__info-wrap">
+                <strong class="title showcase__title">Mobile.</strong>
+
+                <p class="showcase__copy">
+                  Mobile has changed the way we live, think and work. An
+                  undeniable driver in our now hyper-connected world, we help
+                  companies uncover and understand how mobile-first consumers
+                  want to interact with their products and build solutions that
+                  meet users wherever they are.
+                </p>
+
+                <ol class="showcase__items">
+                  <li class="showcase__item">iOS Apps</li>
+                  <li class="showcase__item">Android Apps</li>
+                  <li class="showcase__item">React Native Apps</li>
+                  <li class="showcase__item">Connected Device Ecosystems</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="showcase" id="showcase-5" data-scroll-item>
+          <div class="wrap showcase__wrap">
+            <div class="showcase__media image-carousel showcase__col">
+              <div
+                class="showcase__image image-carousel__image showcase__image--portrait"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-kitchen.jpg)"
+              >
+              </div>
+              <div
+                class="showcase__image image-carousel__image showcase__image--portrait"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1.jpg)"
+              >
+              </div>
+              <div
+                class="showcase__image image-carousel__image showcase__image--portrait"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-ness.jpg)"
+              >
+              </div>
+            </div>
+
+            <div class="showcase__info showcase__col">
+              <div class="showcase__info-wrap">
+                <strong class="title showcase__title">Commerce.</strong>
+
+                <p class="showcase__copy">
+                  Transformitive shifts in technology and consumer expectations
+                  have fundamentally altered how and where we buy. We help
+                  companies create scalable online and retail commerce solutions
+                  that drive revenue, build operational effeciencies and stay
+                  ahead in a new economy that is continuously evolving.
+                </p>
+
+                <ol class="showcase__items">
+                  <li class="showcase__item">Ecommerce Flagships</li>
+                  <li class="showcase__item">
+                    Platform Evaluation &amp; Selection
+                  </li>
+                  <li class="showcase__item">
+                    Technology Implementation &amp; Integrations
+                  </li>
+                  <li class="showcase__item">
+                    Omnichannel Strategy &amp; Implementation
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="showcase" id="showcase-6" data-scroll-item>
+          <div class="wrap showcase__wrap">
+            <div class="image-carousel showcase__media showcase__col">
+              <div
+                class="image-carousel__image showcase__image"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-dolby.jpg)"
+              >
+              </div>
+              <div
+                class="image-carousel__image showcase__image"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-nike.jpg)"
+              >
+              </div>
+              <div
+                class="image-carousel__image showcase__image"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-airbus.jpg)"
+              >
+              </div>
+              <div
+                class="image-carousel__image showcase__image"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-150-media.jpg)"
+              >
+              </div>
+            </div>
+            <div class="showcase__info showcase__col">
+              <div class="showcase__info-wrap">
+                <strong class="title showcase__title">Connected Spaces.</strong>
+
+                <p class="showcase__copy">
+                  Physical, meet digital. We help companies bring together
+                  design, technology, architecture and space design to create
+                  immersive experiences that move people in the physical world.
+                  We create powerful moments that connect people in workspaces,
+                  retail, themed experiences and other physical spaces.
+                </p>
+
+                <ol class="showcase__items">
+                  <li class="showcase__item">Corporate Experience</li>
+                  <li class="showcase__item">Retail Experience</li>
+                  <li class="showcase__item">Experience &amp; Sales Centers</li>
+                  <li class="showcase__item">Themed Attractions</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="showcase" id="showcase-7" data-scroll-item>
+          <div class="wrap showcase__wrap">
+            <div class="showcase__media showcase__col">
+              <div
+                class="showcase__image showcase__image--portrait"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-0104_02-KEY-PRODUCT_0731-V03.jpg)"
+              >
+              </div>
+            </div>
+
+            <div class="showcase__info showcase__col">
+              <div class="showcase__info-wrap">
+                <strong class="title showcase__title"
+                  >People &amp; <br />Culture.</strong
+                >
+
+                <p class="showcase__copy">
+                  Companies become magical when they become movements. We help
+                  organizations uncover their mission and harness their greatest
+                  asset, people. Then we build the tools, programs and messaging
+                  to align goals, inspire collaboration and encourage teams to
+                  rally around something larger than themselves.
+                </p>
+
+                <ol class="showcase__items">
+                  <li class="showcase__item">
+                    Purpose &amp; Values Development
+                  </li>
+                  <li class="showcase__item">
+                    Employer Branding &amp; Experience
+                  </li>
+                  <li class="showcase__item">
+                    Stakeholder &amp; Team Workshops
+                  </li>
+                  <li class="showcase__item">Leadership Development</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <figure
+          class="showcase showcase--last-light"
+          id="showcase-8"
+          data-scroll-item
+        >
+          <div class="wrap showcase__wrap">
+            <div class="showcase__media showcase__col">
+              <div
+                class="showcase__image"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-retouched_sm.jpg)"
+              >
+              </div>
+            </div>
+
+            <div class="showcase__info showcase__col">
+              <div class="showcase__info-wrap">
+                <strong class="title showcase__title"
+                  >Data &amp; <br />Insights.</strong
+                >
+
+                <p class="showcase__copy">
+                  When we understand customers at a deeper level, we can better
+                  focus our solutions for greater impact. We help companies
+                  unlock the power of their data and leverage that knowledge and
+                  insight to improve decision-making processes, create more
+                  personalized customer experiences and produce more predictable
+                  outcomes.
+                </p>
+
+                <ol class="showcase__items">
+                  <li class="showcase__item">Data Strategy &amp; Collection</li>
+                  <li class="showcase__item">Research &amp; Insights</li>
+                  <li class="showcase__item">Analytics &amp; Measurement</li>
+                  <li class="showcase__item">Data Sciences</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <figure
+          class="section--flush-gutters showcase showcase--dark"
+          data-scroll-item-bg="#1B1B1B"
+        >
+          <div class="wrap showcase__wrap" data-scroll-item>
+            <div class="showcase__media showcase__col">
+              <div
+                class="showcase__image"
+                style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1.jpg)"
+              >
+              </div>
+            </div>
+
+            <div class="showcase__info showcase__col">
+              <div class="showcase__info-wrap">
+                <strong class="title showcase__title showcase__title--dark"
+                  >Venture <br />Studio.</strong
+                >
+
+                <p class="showcase__copy showcase__copy--dark">
+                  We help turn concepts into companies. Our integrated
+                  capabilites, deep business-building expertise and
+                  collaborative approach allow us to take a unique operational
+                  position in our investments. We invest at every stage and
+                  typically take equity positions where we can provide tangible
+                  value to proven founding teams that are disrupting industries
+                  with new ideas.
+                </p>
+
+                <h3 class="showcase__headline">Portfolio Investments</h3>
+
+                <ul class="showcase__list">
+                  <li class="showcase__list-item">
+                    Blossom – Smart Irrigation System (Acquired)
+                  </li>
+
+                  <li class="showcase__list-item">
+                    Spiritu – Culture Foward Fashion Subscription
+                  </li>
+                </ul>
+
+                <h3 class="showcase__headline">Venture Partners</h3>
+
+                <ul class="showcase__list">
+                  <li class="showcase__list-item">Innovate Partners</li>
+                </ul>
+
+                <div class="showcase__ctas">
+                  <a href="#learn-more" class="cta showcase__cta">Learn More</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <section class="engagement" data-scroll-item data-scroll-item-bg="#fff">
+          <div class="wrap engagement__wrap">
+            <h2 class="title engagement__title">Engagements.</h2>
+
+            <p class="engagement__copy">
+              A trusted partner for companies navigating brand &amp; digital
+              transformation, our insight-driven approach, partnership mentality
+              and maker culture allow us to co-create solutions with lasting
+              impact.
+            </p>
+
+            <ol class="engagement__items">
+              <li class="engagement__item" data-scroll-item>
+                <div class="engagement__logo">
+                  <img
+                    src="https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-nike.svg"
+                    alt="Nike"
+                  />
+                </div>
+
+                <p class="engagement__text">
+                  How do you influence the influencers with a “never been done”
+                  event where VIPs are an integral to the experience?
+                </p>
+              </li>
+
+              <li class="engagement__item" data-scroll-item>
+                <div class="engagement__logo">
+                  <img
+                    src="https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-google.svg"
+                    alt="Google"
+                  />
+                </div>
+
+                <p class="engagement__text">
+                  How do you add more magic and delight into the in-store
+                  experience for a new line of smart home devices?
+                </p>
+              </li>
+
+              <li class="engagement__item" data-scroll-item>
+                <div class="engagement__logo">
+                  <img
+                    src="https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-netflix.svg"
+                    alt="Netflix"
+                  />
+                </div>
+
+                <p class="engagement__text">
+                  How do you create a flexible brand system that scales across
+                  nearly 200 countries while maximizing brand equity?
+                </p>
+              </li>
+
+              <li class="engagement__item" data-scroll-item>
+                <div class="engagement__logo">
+                  <img
+                    src="https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-amazon.svg"
+                    alt="Amazon"
+                  />
+                </div>
+
+                <p class="engagement__text">
+                  How do you design, implement, staff and support a personalized
+                  content strategy as the appstore goes global?
+                </p>
+              </li>
+
+              <li class="engagement__item" data-scroll-item>
+                <div class="engagement__logo">
+                  <img
+                    src="https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-disney.svg"
+                    alt="Disney"
+                  />
+                </div>
+
+                <p class="engagement__text">
+                  How do you combine the latest technology with immersive
+                  storytelling to entertain millions at the happiest place on
+                  earth?
+                </p>
+              </li>
+
+              <li class="engagement__item" data-scroll-item>
+                <div class="engagement__logo">
+                  <img
+                    src="https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-starbucks.svg"
+                    alt="Starbucks"
+                  />
+                </div>
+
+                <p class="engagement__text">
+                  How do you kickstart growth and unite teams in the face of a
+                  weak economy, increased competition and brand commoditization?
+                </p>
+              </li>
+
+              <li class="engagement__item" data-scroll-item>
+                <div class="engagement__logo">
+                  <img
+                    src="https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-verizon.svg"
+                    alt="Verizon"
+                  />
+                </div>
+
+                <p class="engagement__text">
+                  How do you position, brand and launch a next-generation
+                  connected car platform comprised of $6B in acquisitions?
+                </p>
+              </li>
+
+              <li class="engagement__item" data-scroll-item>
+                <div class="engagement__logo">
+                  <img
+                    src="https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-campbells.svg"
+                    alt="Campbells"
+                  />
+                </div>
+
+                <p class="engagement__text">
+                  How do you bring excitement and love back to the overcrowded
+                  and underwhelming soup aisle?
+                </p>
+              </li>
+
+              <li class="engagement__item" data-scroll-item>
+                <div class="engagement__logo">
+                  <img
+                    src="https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-mcdonalds.svg"
+                    alt="McDonalds"
+                  />
+                </div>
+
+                <p class="engagement__text">
+                  How do you leverage the power of digital to create large scale
+                  experiences that aim to inspire and educate?
+                </p>
+              </li>
+
+              <li class="engagement__item" data-scroll-item>
+                <div class="engagement__logo">
+                  <img
+                    src="https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-diageo.svg"
+                    alt="Diageo"
+                  />
+                </div>
+
+                <p class="engagement__text">
+                  How do you imagine, develop and take new product concepts to
+                  market that are capable of breaking though the noise?
+                </p>
+              </li>
+
+              <li class="engagement__item" data-scroll-item>
+                <div class="engagement__logo">
+                  <img
+                    src="https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-pepsi.svg"
+                    alt="Pepsi"
+                  />
+                </div>
+
+                <p class="engagement__text">
+                  How do you demonstrate the power and scale of PepsiCo’s
+                  analytics and data in an engaging and vibrant fashion?
+                </p>
+              </li>
+
+              <li class="engagement__item" data-scroll-item>
+                <div class="engagement__logo">
+                  <img
+                    src="https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1-vizio.svg"
+                    alt="Vizio"
+                  />
+                </div>
+
+                <p class="engagement__text">
+                  How do you make shopping for your next TV beautifully simple
+                  while creating a brand with soul and purpose?
+                </p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="people" id="people">
+          <div class="wrap people__wrap">
+            <h2 class="title people__title" data-scroll-item>People.</h2>
+
+            <div class="people__items-wrap">
+              <strong class="people__copy" data-scroll-item
+                >100 plus strategists, designers, technologists and makers
+                united by a common purpose.</strong
+              >
+
+              <div class="people__items">
+                <div class="people__item" data-scroll-item>
+                  <strong class="people__name">
+                    Kevin <br />Bauer
+                  </strong>
+
+                  <p class="people__info">
+                    President, <br />Envoy Group
+                  </p>
+                </div>
+
+                <div class="people__item" data-scroll-item>
+                  <strong class="people__name">
+                    Michael <br />Bennett
+                  </strong>
+
+                  <p class="people__info">
+                    Managing Partner, <br />Envoy Group <br />Founder, Envoy
+                  </p>
+                </div>
+
+                <div class="people__item" data-scroll-item>
+                  <strong class="people__name">
+                    Ryan <br />Rommelfanger
+                  </strong>
+
+                  <p class="people__info">
+                    Executive Creative Director, <br />Envoy Group <br
+                    />Founder, Envoy
+                  </p>
+                </div>
+
+                <div class="people__item" data-scroll-item>
+                  <strong class="people__name">
+                    Russell<br />Rommelfanger
+                  </strong>
+
+                  <p class="people__info">
+                    Executive Creative Director, <br />Envoy Group <br
+                    />Founder, Envoy
+                  </p>
+                </div>
+
+                <div class="people__item" data-scroll-item>
+                  <strong class="people__name">
+                    Shawn <br />Parr
+                  </strong>
+
+                  <p class="people__info">
+                    Chief Strategy Officer, <br />Envoy Group <br />Founder,
+                    Bulldog Drummond
+                  </p>
+                </div>
+
+                <div class="people__item" data-scroll-item>
+                  <strong class="people__name">
+                    Chad <br />Hutson
+                  </strong>
+
+                  <p class="people__info">Founder, Leviathan</p>
+                </div>
+
+                <div class="people__item" data-scroll-item>
+                  <strong class="people__name">
+                    Jason <br />White
+                  </strong>
+
+                  <p class="people__info">Founder, Leviathan</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="news" id="news">
+          <div class="wrap news__wrap">
+            <header class="news__header">
+              <h2 class="title news__title" data-scroll-item>News.</h2>
+            </header>
+          </div>
+
+          <div class="wrap news__wrap">
+            <div class="news-carousel news__items" data-scroll-item>
+              <div class="news-carousel__nav">
+                <button class="news-carousel__btn news-carousel__btn-prev">
+                  <svg
+                    width="22px"
+                    height="6px"
+                    viewBox="0 0 22 6"
+                    version="1.1"
+                    xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink"
+                  >
+                    <g
+                      class="Page-1"
+                      stroke="none"
+                      stroke-width="1"
+                      fill="none"
+                      fill-rule="evenodd"
+                    >
+                      <g
+                        class="Homepage-Copy-2"
+                        transform="translate(-556.000000, -15975.000000)"
+                        fill="#BCBCBC"
+                        fill-rule="nonzero"
+                      >
+                        <g
+                          class="News-Copy"
+                          transform="translate(135.000000, 15323.000000)"
+                        >
+                          <g
+                            class="Controls"
+                            transform="translate(400.000000, 630.000000)"
+                          >
+                            <polygon
+                              class="Shape"
+                              transform="translate(32.000000, 25.000000) rotate(-180.000000) translate(-32.000000, -25.000000) "
+                              points="43 25.0000024 42.7416766 24.6902842 39.9862269 22 39.9862269 24.5204339 41.4022219 24.5204339 21 24.5204339 21 25.4795661 41.4022219 25.4795661 39.9862269 25.4795661 39.9862269 28 42.7416766 25.3097206"
+                            ></polygon>
+                          </g>
+                        </g>
+                      </g>
+                    </g>
+                  </svg>
+                </button>
+
+                <span class="news-carousel__counter-wrap">
+                  <span
+                    class="news-carousel__counter news-carousel__counter--active"
+                    data-news-carousel-active>01</span
+                  >
+                  <span
+                    class="news-carousel__counter news-carousel__counter--separator"
+                    data-news-carousel-of>/</span
+                  >
+                  <span
+                    class="news-carousel__counter news-carousel__counter--total"
+                    data-news-carousel-total>04</span
+                  >
+                </span>
+
+                <button class="news-carousel__btn news-carousel__btn-next">
+                  <svg
+                    width="22px"
+                    height="6px"
+                    viewBox="0 0 22 6"
+                    version="1.1"
+                    xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink"
+                  >
+                    <g
+                      class="Page-1"
+                      stroke="none"
+                      stroke-width="1"
+                      fill="none"
+                      fill-rule="evenodd"
+                    >
+                      <g
+                        class="Homepage-Copy-2"
+                        transform="translate(-662.000000, -15975.000000)"
+                        fill="#BCBCBC"
+                        fill-rule="nonzero"
+                      >
+                        <g
+                          class="News-Copy"
+                          transform="translate(135.000000, 15323.000000)"
+                        >
+                          <g
+                            class="Controls"
+                            transform="translate(400.000000, 630.000000)"
+                          >
+                            <polygon
+                              class="Shape-Copy"
+                              transform="translate(138.000000, 25.000000) rotate(-360.000000) translate(-138.000000, -25.000000) "
+                              points="149 25.0000024 148.741677 24.6902842 145.986227 22 145.986227 24.5204339 147.402222 24.5204339 127 24.5204339 127 25.4795661 147.402222 25.4795661 145.986227 25.4795661 145.986227 28 148.741677 25.3097206"
+                            ></polygon>
+                          </g>
+                        </g>
+                      </g>
+                    </g>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="news__item">
+                <figure class="news__media">
+                  <div
+                    class="news__image"
+                    style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1)"
+                  >
+                  </div>
+                  <figcaption class="news__info">
+                    <time class="news__date">April 20, 2017</time>
+                    <strong class="news__name"
+                      >Envoy Group acquires Chicago based experience consultancy
+                      Leviathan.</strong
+                    >
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="news__item">
+                <figure class="news__media">
+                  <div
+                    class="news__image"
+                    style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1)"
+                  >
+                  </div>
+
+                  <figcaption class="news__info">
+                    <time class="news__date">April 20, 2017</time>
+
+                    <strong class="news__name"
+                      >Envoy Group acquires strategic consultancy Bulldog
+                      Drummond.</strong
+                    >
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="news__item">
+                <figure class="news__media">
+                  <div
+                    class="news__image"
+                    style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1)"
+                  >
+                  </div>
+
+                  <figcaption class="news__info">
+                    <time class="news__date">April 20, 2017</time>
+                    <strong class="news__name"
+                      >Envoy Group hires Kevin Bauer as President.</strong
+                    >
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="news__item">
+                <figure class="news__media">
+                  <div
+                    class="news__image"
+                    style="background-image: url(https://images.pexels.com/photos/5529494/pexels-photo-5529494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1)"
+                  >
+                  </div>
+
+                  <figcaption class="news__info">
+                    <time class="news__date">April 20, 2017</time>
+                    <strong class="news__name"
+                      >Mitchell &amp; Ness selects Envoy as digital agency of
+                      record.</strong
+                    >
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer" id="contact" data-scroll-item>
+        <section class="newsletter">
+          <div class="wrap newsletter__wrap">
+            <form
+              action="https://weareenvoy.us5.list-manage.com/subscribe/post-json?u=3bd1ecb704718e544c02251f1&id=564becb7c6&c=?"
+              class="newsletter__form"
+              method="get"
+              id="newsletter__form"
+              name="mc-embedded-subscribe-form"
+            >
+              <input
+                type="newsletter__email"
+                type="email"
+                name="EMAIL"
+                value=""
+                id="newsletter__email"
+                class="input newsletter__input"
+                autocomplete="off"
+              />
+              <label for="newsletter__email" class="label newsletter__label"
+                >Stay Updated</label
+              >
+              <div class="newsletter__messages--error"></div>
+              <div class="newsletter__blinker"></div>
+            </form>
+            <div class="newsletter__messages--success">
+              Thank you for subscribing.
+            </div>
+          </div>
+        </section>
+
+        <div class="footer__wrap wrap">
+          <a href="#top" class="logo logo--footer" title="Envoy">
+            <svg width="36px" height="36px" viewBox="0 0 36 36">
+              <g
+                class="Page-1"
+                stroke="none"
+                stroke-width="1"
+                fill="none"
+                fill-rule="evenodd"
+              >
+                <g
+                  class="Homepage-Copy-2"
+                  transform="translate(-2044.000000, -70.000000)"
+                  fill="#333333"
+                >
+                  <g
+                    class="Navigation"
+                    transform="translate(481.000000, 0.000000)"
+                  >
+                    <path
+                      d="M1563,106 L1599,106 L1599,70 L1563,70 L1563,106 Z M1575.09497,76.4705656 L1586.90503,76.4705656 L1586.90503,80.7827837 L1579.40637,80.7827837 L1579.40637,85.843891 L1584.5619,85.843891 L1584.5619,90.156109 L1579.40637,90.156109 L1579.40637,95.2176233 L1586.90503,95.2176233 L1586.90503,99.5294344 L1575.09497,99.5294344 L1575.09497,76.4705656 Z"
+                      class="Square-Logo"
+                      fill="#fff"></path>
+                  </g>
+                </g>
+              </g>
+            </svg>
+
+            <div class="logo__text">
+              <svg width="94px" height="70px" viewBox="0 0 94 70">
+                <g
+                  class="Page-1"
+                  stroke="none"
+                  stroke-width="1"
+                  fill="none"
+                  fill-rule="evenodd"
+                >
+                  <g
+                    class="Homepage-Copy_062518"
+                    transform="translate(-1262.000000, -123.000000)"
+                    fill="#FFFFFF"
+                  >
+                    <path
+                      d="M1354.74,130.9 C1354.74,134.92 1351.6,138.04 1347.6,138.04 C1343.64,138.04 1340.5,134.88 1340.5,130.92 C1340.5,126.96 1343.64,123.8 1347.62,123.8 C1351.6,123.8 1354.74,126.94 1354.74,130.9 Z M1353.62,130.94 C1353.62,127.48 1350.98,124.76 1347.6,124.76 C1344.3,124.76 1341.6,127.52 1341.6,130.94 C1341.6,134.36 1344.26,137.08 1347.6,137.08 C1350.94,137.08 1353.62,134.34 1353.62,130.94 Z M1351.98,129.58 L1349.72,129.9 C1349.36,129.04 1348.78,128.7 1347.78,128.7 C1346.38,128.7 1345.46,129.58 1345.46,130.92 C1345.46,132.26 1346.34,133.14 1347.72,133.14 C1348.7,133.14 1349.4,132.72 1349.7,131.98 L1351.9,132.4 C1351.3,134.2 1349.76,135.22 1347.66,135.22 C1345.02,135.22 1343.16,133.44 1343.16,130.92 C1343.16,128.42 1345.1,126.62 1347.78,126.62 C1349.92,126.62 1351.52,127.74 1351.98,129.58 Z M1319.42,145.04 L1314.42,145.04 L1314.42,156 L1309.34,156 L1309.34,145.04 L1304.32,145.04 L1304.32,141.88 L1319.42,141.88 L1319.42,145.04 Z M1337.14,156 L1332.02,156 L1332.02,150.58 L1325.84,150.58 L1325.84,156 L1320.76,156 L1320.76,141.88 L1325.86,141.88 L1325.86,147.02 L1332.02,147.02 L1332.02,141.88 L1337.14,141.88 L1337.14,156 Z M1354.62,156 L1339.54,156 L1339.54,141.88 L1354.44,141.88 L1354.44,145.04 L1344.6,145.04 L1344.6,147.36 L1353.7,147.36 L1353.7,150.54 L1344.6,150.54 L1344.6,152.8 L1354.62,152.8 L1354.62,156 Z M1281.7,174 L1266.62,174 L1266.62,159.88 L1281.52,159.88 L1281.52,163.04 L1271.68,163.04 L1271.68,165.36 L1280.78,165.36 L1280.78,168.54 L1271.68,168.54 L1271.68,170.8 L1281.7,170.8 L1281.7,174 Z M1299.22,174 L1295.02,174 L1288.32,166.44 L1288.32,174 L1283.32,174 L1283.32,159.88 L1287.5,159.88 L1294.24,167.32 L1294.24,159.88 L1299.22,159.88 L1299.22,174 Z M1317.72,159.88 L1311.28,174 L1306.58,174 L1300.18,159.88 L1305.48,159.88 L1308.92,168.4 L1312.42,159.88 L1317.72,159.88 Z M1336.88,166.88 C1336.88,168.14 1336.62,170.98 1333.76,172.92 C1333.02,173.42 1332.3,173.76 1331.46,174 C1330.64,174.24 1329.4,174.48 1327.4,174.48 C1324.4,174.48 1322.58,173.82 1321.44,173.14 C1321.06,172.92 1320.36,172.46 1319.66,171.62 C1318.16,169.8 1318.1,167.96 1318.1,167.06 C1318.1,163.5 1320,161.72 1321.16,160.94 C1322.36,160.12 1324.08,159.4 1327.24,159.36 C1327.88,159.36 1328.5,159.36 1329.14,159.42 C1332.88,159.72 1334.62,161.2 1335.6,162.6 C1336.06,163.28 1336.88,164.74 1336.88,166.88 Z M1331.68,166.92 C1331.68,165.12 1330.92,163.98 1330.4,163.52 C1330.2,163.32 1329.72,162.96 1329.04,162.72 C1328.68,162.6 1328.3,162.5 1327.54,162.5 C1326.88,162.5 1326.34,162.56 1325.72,162.82 C1324.06,163.52 1323.3,165.22 1323.3,166.94 C1323.3,167.2 1323.32,167.92 1323.58,168.66 C1324.42,171.18 1326.7,171.36 1327.56,171.36 C1327.8,171.36 1328.7,171.36 1329.46,171.02 C1331.04,170.32 1331.68,168.52 1331.68,166.92 Z M1355.18,159.88 L1348.78,169.8 L1348.78,174 L1343.76,174 L1343.76,169.8 L1337.28,159.88 L1343.18,159.88 L1346.26,165.5 L1349.34,159.88 L1355.18,159.88 Z M1280.68,192 L1276.3,192 L1276.3,190.44 C1275.98,190.74 1275.76,190.96 1275.02,191.36 C1274.1,191.86 1272.72,192.42 1270.32,192.42 C1269.42,192.42 1266.96,192.36 1264.82,190.7 C1264.04,190.1 1263.6,189.52 1263.4,189.2 C1262.96,188.56 1262.26,187.14 1262.26,185.12 C1262.26,184.18 1262.38,182 1264.14,180.08 C1265.46,178.66 1267.76,177.24 1272.04,177.24 C1272.56,177.24 1275.4,177.28 1277.46,178.28 C1278.22,178.66 1278.68,179.06 1278.92,179.3 C1279.28,179.62 1279.62,180 1279.86,180.4 C1280.02,180.64 1280.22,181.12 1280.22,181.12 L1275.22,181.66 C1274.74,181.14 1273.86,180.42 1272.12,180.42 C1271.68,180.42 1270.4,180.44 1269.28,181.24 C1268.64,181.7 1267.46,182.86 1267.46,184.98 C1267.46,185.42 1267.5,186.74 1268.4,187.78 C1269.22,188.76 1270.58,189.2 1271.84,189.2 C1274.12,189.2 1275.48,187.92 1275.84,187.12 C1275.86,187.08 1275.9,186.9 1275.94,186.74 L1272.26,186.74 L1272.26,183.54 L1280.68,183.54 L1280.68,192 Z M1299.12,192 L1293.54,192 L1290.62,186.86 L1287.94,186.86 L1287.94,192 L1282.86,192 L1282.86,177.88 L1293.26,177.88 C1295.16,177.88 1296.98,178.02 1298.12,179.82 C1298.38,180.24 1298.84,181.08 1298.84,182.36 C1298.84,183.02 1298.7,184.9 1296.92,185.88 C1296.58,186.08 1296.32,186.18 1295.6,186.36 L1299.12,192 Z M1293.8,182.38 C1293.8,182.26 1293.78,181.94 1293.58,181.66 C1293.24,181.16 1292.68,181.08 1292.14,181.08 L1287.94,181.08 L1287.94,183.68 L1291.74,183.68 C1292.7,183.68 1293.2,183.56 1293.52,183.18 C1293.78,182.86 1293.8,182.54 1293.8,182.38 Z M1318.56,184.88 C1318.56,186.14 1318.3,188.98 1315.44,190.92 C1314.7,191.42 1313.98,191.76 1313.14,192 C1312.32,192.24 1311.08,192.48 1309.08,192.48 C1306.08,192.48 1304.26,191.82 1303.12,191.14 C1302.74,190.92 1302.04,190.46 1301.34,189.62 C1299.84,187.8 1299.78,185.96 1299.78,185.06 C1299.78,181.5 1301.68,179.72 1302.84,178.94 C1304.04,178.12 1305.76,177.4 1308.92,177.36 C1309.56,177.36 1310.18,177.36 1310.82,177.42 C1314.56,177.72 1316.3,179.2 1317.28,180.6 C1317.74,181.28 1318.56,182.74 1318.56,184.88 Z M1313.36,184.92 C1313.36,183.12 1312.6,181.98 1312.08,181.52 C1311.88,181.32 1311.4,180.96 1310.72,180.72 C1310.36,180.6 1309.98,180.5 1309.22,180.5 C1308.56,180.5 1308.02,180.56 1307.4,180.82 C1305.74,181.52 1304.98,183.22 1304.98,184.94 C1304.98,185.2 1305,185.92 1305.26,186.66 C1306.1,189.18 1308.38,189.36 1309.24,189.36 C1309.48,189.36 1310.38,189.36 1311.14,189.02 C1312.72,188.32 1313.36,186.52 1313.36,184.92 Z M1337.12,185.28 C1337.12,187.2 1337.18,189.2 1335.62,190.66 C1334.4,191.8 1332.36,192.5 1328.78,192.5 C1328.44,192.5 1327.08,192.5 1325.84,192.34 C1325.36,192.28 1322.46,191.94 1321.14,189.94 C1320.36,188.76 1320.4,187.4 1320.4,186.94 L1320.4,177.88 L1325.44,177.88 L1325.44,185.9 C1325.44,186.92 1325.52,187.82 1326.34,188.56 C1327.22,189.36 1328.44,189.36 1328.78,189.36 C1329.06,189.36 1330.32,189.34 1331.16,188.62 C1331.52,188.3 1331.7,187.92 1331.76,187.78 C1332.06,187.14 1332.08,186.5 1332.08,185.82 L1332.08,177.88 L1337.12,177.88 L1337.12,185.28 Z M1355.08,182.38 C1355.08,183.06 1355,184.94 1353.28,186.08 C1351.92,187 1349.96,187.02 1348.42,187.02 L1344.6,187.02 L1344.6,192 L1339.56,192 L1339.56,177.88 L1349.24,177.88 C1349.72,177.88 1350.22,177.88 1350.7,177.92 C1352.36,178.02 1353.78,178.42 1354.58,180.02 C1354.8,180.48 1355.08,181.2 1355.08,182.38 Z M1350.02,182.46 C1350.02,182.1 1349.9,181.86 1349.84,181.74 C1349.5,181.14 1348.88,181.08 1348.28,181.08 L1344.6,181.08 L1344.6,183.84 L1347.9,183.84 C1348.48,183.84 1348.76,183.84 1349.04,183.76 C1349.66,183.6 1350.02,183.12 1350.02,182.46 Z"
+                      class="©-THE-ENVOY-GROUP"></path>
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </a>
+
+          <div class="footer__info">
+            <strong class="footer__intro">Let’s build the future.</strong>
+
+            <a href="mailto:hello@envoygrp.com" class="footer__email"
+              >hello@envoygrp.com</a
+            >
+
+            <div class="footer__locations">
+              <span class="footer__location">Irvine</span> – <span
+                class="footer__location">San Diego</span
+              > – <span class="footer__location">Chicago</span>
+            </div>
+          </div>
+
+          <ol class="footer__social-items">
+            <li class="footer__social-item">
+              <a
+                href="https://www.instagram.com/envoy_group/"
+                class="footer__social-link">Instagram</a
+              >
+            </li>
+
+            <li class="footer__social-item">
+              <a
+                href="https://twitter.com/envoy_group"
+                class="footer__social-link">Twitter</a
+              >
+            </li>
+
+            <!-- <li class="footer__social-item">
+				<a href="https://www.facebook.com/Envoy-Group-1949516951735837/?modal=admin_todo_tour" class="footer__social-link">Facebook</a>
+			  </li> -->
+
+            <li class="footer__social-item">
+              <a
+                href="https://www.linkedin.com/company/we-are-envoy/"
+                class="footer__social-link">Linkedin</a
+              >
+            </li>
+          </ol>
+
+          <p class="footer__copyright">
+            © 2010 – 2018<br />
+            Envoy Group. All Rights Reserved.
+          </p>
+        </div>
+      </footer>
+
+      <div class="grid-overlay grid_off" data-grid-overlay>
+        <div class="grid-overlay__col grid-overlay__col--1"></div>
+        <div class="grid-overlay__col grid-overlay__col--2"></div>
+        <div class="grid-overlay__col grid-overlay__col--3"></div>
+        <div class="grid-overlay__col grid-overlay__col--4"></div>
+        <div class="grid-overlay__col grid-overlay__col--5"></div>
+        <div class="grid-overlay__col grid-overlay__col--6"></div>
+        <div class="grid-overlay__col grid-overlay__col--7"></div>
+        <div class="grid-overlay__col grid-overlay__col--8"></div>
+        <div class="grid-overlay__col grid-overlay__col--9"></div>
+        <div class="grid-overlay__col grid-overlay__col--10"></div>
+        <div class="grid-overlay__col grid-overlay__col--11"></div>
+        <div class="grid-overlay__col grid-overlay__col--12"></div>
+      </div>
+
+      <button data-grid-toggle class="grid-overlay__toggle grid_off">
+        <span class="grid-overlay__toggle__line grid-overlay__toggle__line--1"
+        ></span>
+        <span class="grid-overlay__toggle__line grid-overlay__toggle__line--2"
+        ></span>
+        <span class="grid-overlay__toggle__line grid-overlay__toggle__line--3"
+        ></span>
+      </button>
+    </main>
+  </div>
+  <style>
+    :root {
+      --font-family-body: "Times New Roman", Times, serif;
+      --color-blue: #0830ff;
+    }
+
+    /* // make sure if you scroll past the top it shows same color as hero*/
+    body:after {
+      background-color: black;
+      bottom: -500px;
+      content: "";
+      height: 500px;
+      left: 0;
+      position: fixed;
+      right: 0;
+      z-index: 1000;
+    }
+
+    /* // make sure if you scroll past the top it shows same color as hero*/
+    body:before {
+      background-color: var(--color-blue);
+      top: -500px;
+      content: "";
+      height: 500px;
+      left: 0;
+      position: fixed;
+      right: 0;
+      z-index: 1000;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    /* // -- Mixins -- // */
+
+   /*  @mixin grid-cols($span: 1, $gutter: 30px, $cols: 12) {
+      width: calc(
+        (((100% - (#{$cols - 1} * #{$gutter})) / #{$cols}) * #{$span}) +
+          (#{$gutter} * #{$span - 1})
+      );
+    }
+
+    @mixin flush-gutters {
+      margin-left: -$section-gutter;
+      margin-right: -$section-gutter;
+
+      @media (min-width: 700px) {
+        margin-left: -$section-gutter-large;
+        margin-right: -$section-gutter-large;
+      }
+    }
+
+    @mixin flush-gutters-padding {
+      padding-left: $section-gutter;
+      padding-right: $section-gutter;
+
+      @media (min-width: 700px) {
+        padding-left: $section-gutter-large;
+        padding-right: $section-gutter-large;
+      }
+    }
+
+    @mixin wrap($margin: auto, $max-width: 1600px) {
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 1600px;
+    } */
+
+    /* // -- Helpers -- // */
+    /* $section-gutter: 9.375vw; // 5vw
+    $section-gutter-large: 9.375vw; */
+
+    .cta {
+      color: inherit;
+      display: inline-block;
+      font-family: var(--font-family-body);
+      font-size: 14px;
+      letter-spacing: 0;
+      line-height: (28/18);
+      position: relative;
+      text-decoration: none;
+      vertical-align: top;
+
+      @media (min-width: 1400px) {
+        font-size: 18px;
+      }
+
+      &:after {
+        border-top: 1px solid;
+        bottom: 5px;
+        content: "";
+        left: 50%;
+        position: absolute;
+        transform: translateX(-50%);
+        width: 100%;
+      }
+    }
+
+    @mixin section-padding(
+      $padding-top: 150px,
+      $padding-right: $section-gutter,
+      $padding-bottom: 150px,
+      $padding-left: $section-gutter,
+      $padding-top-large: 300px,
+      $padding-right-large: $section-gutter-large,
+      $padding-bottom-large: 300px,
+      $padding-left-large: $section-gutter-large
+    ) {
+      padding-bottom: $padding-bottom;
+      padding-left: $padding-left;
+      padding-right: $padding-right;
+      padding-top: $padding-top;
+
+      @media (min-width: 1600px) {
+        padding-bottom: $padding-bottom-large;
+        padding-left: $padding-left-large;
+        padding-right: $padding-left-large;
+        padding-top: $padding-top-large;
+      }
+    }
+
+    .section {
+      @include section-padding;
+    }
+
+    .section--flush-gutters {
+      @include flush-gutters;
+    }
+
+    .wrap {
+      @include wrap;
+    }
+
+    @mixin title($font-size-largest: true) {
+      color: #333333;
+      font-family: var(--font-family-body);
+      font-size: 32px;
+      font-weight: normal;
+      letter-spacing: 0;
+      line-height: (70/60);
+
+      @media (min-width: 1400px) {
+        font-size: 48px;
+      }
+
+      @if ($font-size-largest) {
+        @media (min-width: 1700px) {
+          font-size: 60px;
+        }
+      }
+    }
+
+    .title {
+      @include title;
+    }
+
+    /* // -- Nav -- // */
+
+    .nav__link {
+      color: inherit;
+      display: none;
+      font-family: var(--font-family-body);
+      font-size: 16px;
+      letter-spacing: 0;
+      line-height: 20px;
+      position: relative;
+      text-decoration: none;
+      transition: color 150ms ease-in-out;
+
+      &:before {
+        background: white;
+        bottom: -5px;
+        height: 1px;
+        left: -15px;
+        content: "";
+        margin-bottom: -3px;
+        position: absolute;
+        transform: scaleX(0);
+        transition: transform 300ms ease-in-out, height 300ms ease-in-out;
+        transition-delay: 300ms, 0ms;
+        width: calc(100% + 32px);
+        will-change: transform;
+        z-index: -1;
+      }
+
+      &:hover {
+        color: var(--color-blue);
+        transition-delay: 400ms;
+
+        &:before {
+          height: 36px;
+          transform: scaleX(1);
+          transition-delay: 0ms, 300ms;
+        }
+      }
+
+      @media (min-width: 800px) {
+        display: inline-block;
+      }
+
+      + .nav__link {
+        margin-left: 44px;
+      }
+    }
+
+    .nav-scroll__link:hover {
+      color: #151515;
+    }
+
+    /* // -- Header -- // */
+
+    .logo {
+      position: relative;
+
+      svg {
+        display: block;
+      }
+    }
+
+    .logo__text {
+      display: none;
+      padding-top: 25px;
+      position: absolute;
+      right: 0;
+      .nav-scroll__link:hover {
+        color: #151515;
+      }
+
+      /* // -- Header -- // */
+
+      top: 100%;
+
+      @media (min-width: 800px) {
+        display: block;
+      }
+    }
+
+    .nav,
+    .header__menu,
+    .logo--top {
+      animation: 400ms headerLoad forwards 1 ease-in 1250ms;
+      opacity: 0;
+      transform: translate3d(0, 7px, 0);
+    }
+
+    .header-scroll .nav,
+    .header-scroll .logo {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    @keyframes headerLoad {
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .header {
+      color: #fff;
+      padding: 70px 0 54px;
+      left: 0;
+      position: absolute;
+      right: 0;
+      top: 0;
+      z-index: 1;
+    }
+
+    .header--top {
+      transform-origin: center top;
+      z-index: 3;
+      /* // transition: transform 1s cubic-bezier(.48,0,.12,1);  */
+      /* // for parallaxing header on scroll a little */
+    }
+
+    .header__wrap {
+      align-items: center;
+      display: flex;
+      justify-content: space-between;
+      width: 81.25%;
+    }
+
+    /* // -- Header Scroll -- // */
+    .header-scroll {
+      background-color: #151515;
+      background-color: transparentize(#151515, 0.05);
+      color: #fff;
+      padding-bottom: 22px;
+      padding-top: 22px;
+      pointer-events: none;
+      position: fixed;
+      transform: translate3d(0, -200%, 0);
+      transition: all 450ms ease-in-out;
+      will-change: transform;
+      z-index: 101;
+
+      @media (max-width: 799px) {
+        .menu--active[data-menu-button-type="scroll"] & {
+          pointer-events: auto;
+          transform: translate3d(0, 0, 0);
+        }
+      }
+    }
+
+    .header-scroll .header__menu {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    .header-scroll__wrap {
+      justify-content: space-between;
+    }
+
+    .header-scroll--reveal {
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* // -- Hero -- // */
+
+    .hero {
+      background-color: var(--color-blue);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 260px 5% 205px;
+      padding: 0 5%;
+      min-height: 100vh;
+      max-height: 800px;
+      text-align: center;
+    }
+
+    @keyframes heroLoad {
+      to {
+        transform: scaleY(0);
+      }
+    }
+
+    .hero__info {
+      align-items: center;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      left: 0;
+      position: absolute;
+      right: 0;
+      top: 0;
+
+      &[data-scroll-item] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      @media (min-width: 800px) {
+        padding-top: 100px;
+      }
+
+      @media (min-width: 1000px) {
+        padding-bottom: 305px;
+        padding-top: 360px;
+      }
+
+      @media (min-width: 1400px) {
+        padding-top: 420px;
+      }
+
+      @media (min-height: 1050px) {
+        padding: 0;
+      }
+    }
+
+    .hero__bg {
+      animation: 500ms heroLoad forwards 1 ease-in 500ms;
+      background: black;
+      bottom: 0;
+      left: 0;
+      pointer-events: none;
+      position: absolute;
+      right: 0;
+      top: 0;
+      transform-origin: center top;
+      z-index: 1;
+    }
+
+    .hero__copy {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 100;
+      letter-spacing: 0;
+      line-height: (36/24);
+      margin: 0 auto;
+      max-width: 255px;
+      opacity: 0;
+      text-align: center;
+      transform: translateY(60px);
+      transition: opacity 450ms ease-in-out, transform 450ms ease-in-out;
+      transition-delay: 800ms, 800ms;
+
+      .hero__info.in-view & {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (min-width: 400px) {
+        max-width: 360px;
+      }
+
+      @media (min-width: 480px) {
+        font-size: 18px;
+        max-width: 470px;
+      }
+
+      @media (min-width: 1000px) {
+        font-size: 19px;
+        max-width: 450px; 
+        /* // 3 lines */
+      }
+
+      @media (min-width: 1400px) {
+        font-size: 22px;
+        max-width: 550px;
+      }
+    }
+
+    .hero__copy-wrap {
+      display: block;
+    }
+
+    .hero__title-br--small {
+      @media (min-width: 400px) {
+        display: none;
+      }
+    }
+
+    .hero__title-br--medium {
+      display: none;
+
+      @media (min-width: 400px) {
+        display: inline;
+      }
+    }
+
+    .hero__title {
+      color: #fff;
+      font-family: var(--font-family-body);
+      line-height: 1.111;
+      margin: 0 auto 43px;
+      opacity: 0;
+      transform: translateY(60px);
+      transition: opacity 450ms ease-in-out, transform 450ms ease-in-out;
+      transition-delay: 800ms, 800ms !important;
+      font-size: 28px;
+      margin-bottom: 20px;
+      max-width: 320px;
+
+      .hero__info.in-view & {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (min-width: 400px) {
+        max-width: none;
+      }
+
+      @media (min-width: 480px) {
+        font-size: 36px;
+        margin-bottom: 30px;
+      }
+
+      @media (min-width: 500px) {
+        font-size: 40px;
+      }
+
+      @media (min-width: 700px) {
+        font-size: 48px;
+      }
+
+      @media (min-width: 1000px) {
+        font-size: 60px;
+        margin-bottom: 43px;
+      }
+
+      @media (min-width: 1400px) {
+        font-size: 90px;
+        margin-bottom: 80px;
+      }
+
+      @media (min-width: 1700px) {
+        font-size: 90px;
+      }
+    }
+
+    /* // -- Copmany -- // */
+
+    .company {
+      background-color: #151515;
+      color: #fff;
+
+      @media (min-width: 1400px) {
+        padding-bottom: 300px;
+      }
+    }
+
+    .company__copy {
+      color: inherit;
+      margin: 0 auto;
+      max-width: 773px;
+      text-align: center;
+    }
+
+    .company__copy--large {
+      line-height: 28px;
+      margin-bottom: 100px;
+      margin-left: 0;
+      max-width: 850px;
+      text-align: left;
+
+      @media (min-width: 1400px) {
+        font-size: 38px;
+        line-height: 60px;
+        margin-bottom: 300px;
+      }
+    }
+
+    .company__copy--medium {
+      line-height: 2;
+      max-width: 489px;
+
+      @media (min-width: 880px) {
+        max-width: 730px;
+      }
+
+      @media (min-width: 1400px) {
+        font-size: 22px;
+        line-height: 2.27;
+        max-width: 1060px;
+      }
+    }
+
+    .company__title {
+      color: inherit;
+      margin: 0 auto 48px;
+      max-width: 773px;
+      text-align: center;
+    }
+
+    .company__title--large {
+      margin-bottom: 40px;
+      margin-left: 0;
+      max-width: 773px;
+      text-align: left;
+
+      @media (min-width: 1400px) {
+        font-size: 60px;
+        line-height: 69px;
+      }
+    }
+
+    .company > {
+      .company__copy {
+        margin-left: auto;
+        margin-right: auto;
+        width: 90%;
+      }
+
+      .company__title {
+        margin-left: auto;
+      }
+
+      .section.wrap {
+        /* // padding-left: 0;
+        // padding-right: 0; */
+
+        .company__copy {
+          margin-left: 0;
+        }
+
+        .company__title {
+          margin-left: 0;
+        }
+      }
+    }
+
+    /* // -- Companies -- // */
+
+    .companies {
+      color: #fff;
+      padding: 0 $section-gutter;
+
+      @media (min-width: 768px) {
+        padding: 0 45px;
+      }
+
+      @media (min-width: 1700px) {
+        padding: 0 2.8125vw;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .companies[data-scroll-item] {
+        opacity: 0;
+        transform: translateY(60px);
+        transition: all 600ms ease-out;
+        transition: opacity 450ms ease-out, transform 800ms ease-out;
+
+        &.in-view {
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        [data-scroll-item] {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    }
+
+    .companies__copy {
+      font-size: 13px;
+      color: #ffffff;
+      letter-spacing: 0;
+      line-height: (28/15);
+      max-width: 260px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+
+      @media (min-width: 1400px) {
+        font-size: 15px;
+        max-width: none;
+        padding-right: 30px;
+      }
+    }
+
+    .companies__image-wrap {
+      background-color: #4a4a4a;
+      margin-bottom: 31px;
+      overflow: hidden;
+      position: relative;
+
+      &:before {
+        content: "";
+        display: block;
+        padding-top: percentage(340px/400px);
+      }
+    }
+
+    .companies__image {
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      bottom: 0;
+      left: 0;
+      position: absolute;
+      right: 0;
+      top: 0;
+      transform-origin: center;
+      transition: 500ms transform ease-in-out;
+      will-change: transform;
+    }
+
+    .companies__info {
+      margin-bottom: 20px;
+    }
+
+    .companies__items {
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+      margin-bottom: 100px;
+
+      @media (min-width: 768px) {
+        flex-direction: row;
+        margin-left: -30px;
+        max-width: none;
+      }
+
+      @media (min-width: 1400px) {
+        margin-bottom: 275px; 
+        /* // 325px spacing */
+      }
+    }
+
+    .companies__item {
+      margin-bottom: 75px;
+      width: 100%;
+
+      &:last-of-type {
+        margin-bottom: 0;
+      }
+
+      &:hover .companies__image {
+        transform: scale(1.02);
+        transition: 250ms transform ease-in-out;
+      }
+
+      @media (min-width: 768px) {
+        margin-bottom: 0;
+        margin-left: 30px;
+        width: calc(33.333% - 30px);
+
+        &:nth-child(2) {
+          margin-bottom: 0;
+          margin-top: 45px;
+        }
+      }
+    }
+
+    .companies__item + .companies__item {
+      @media (min-width: 768px) {
+        margin-left: 30px;
+      }
+    }
+
+    .companies__location {
+      color: #bcbcbc;
+      display: block;
+      margin-bottom: 17px;
+      margin-top: 14px;
+
+      @media (min-width: 1700px) {
+        font-size: 20px;
+        margin-bottom: 31px;
+        margin-top: 8px;
+      }
+    }
+
+    .companies__media {
+      margin-bottom: 31px;
+    }
+
+    .companies__name {
+      font-family: var(--font-family-body);
+      font-size: 24px;
+      color: inherit;
+      display: block;
+      font-weight: normal;
+      letter-spacing: 0;
+      line-height: 35px;
+      margin-bottom: 8px;
+
+      @media (min-width: 1400px) {
+        margin-bottom: 19px;
+      }
+    }
+
+    .companies__title {
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: normal;
+      letter-spacing: 0;
+      line-height: 35px;
+      margin-bottom: 30px;
+
+      @media (min-width: 900px) {
+        margin-bottom: 60px;
+      }
+
+      @media (min-width: 1500px) {
+        font-size: 18px;
+      }
+    }
+
+    .companies__url {
+      border-bottom: 1px solid #bcbcbc;
+      color: inherit;
+      display: inline-block;
+      font-size: 11px;
+      padding-bottom: 3px;
+      text-decoration: none;
+
+      @media (min-width: 1700px) {
+        font-size: 12px;
+      }
+    }
+
+    /* // -- Engagement -- // */
+
+    .engagement {
+      @include section-padding(
+        $padding-bottom: null,
+        $padding-left: 0,
+        $padding-left-large: 0,
+        $padding-right: 0,
+        $padding-right-large: 0,
+        $padding-bottom-large: null,
+        $padding-top: null,
+        $padding-top-large: null
+      );
+      text-align: center;
+    }
+
+    .engagement__copy {
+      color: #333;
+      font-size: 12px;
+      letter-spacing: 0;
+      line-height: (28/15);
+      margin: 0 auto 76px;
+      max-width: 470px;
+      max-width: 290px;
+      text-align: center;
+
+      @media (min-width: 500px) {
+        max-width: 420px;
+      }
+
+      @media (min-width: 768px) {
+        max-width: 803px;
+        max-width: 640px;
+      }
+
+      @media (min-width: 1400px) {
+        font-size: 15px;
+        margin-bottom: 110px;
+        max-width: 730px;
+      }
+    }
+
+    .engagement__title {
+      margin-bottom: 34px;
+    }
+
+    /* // fixes */
+    .flickity-viewport {
+      overflow: hidden;
+    }
+    .engagement__item img {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+
+    .engagement__item {
+      margin: 0 auto 75px;
+      max-width: 242px;
+      padding: 0 2.5%;
+      text-align: center;
+      width: 100%;
+
+      @media (min-width: 400px) {
+        max-width: 310px;
+      }
+
+      @media (min-width: 500px) {
+        margin-left: 30px;
+        margin-right: 0;
+        max-width: none;
+        padding: 0;
+        width: calc(50% - 30px);
+      }
+
+      @media (min-width: 750px) {
+        width: calc(33.333% - 30px);
+      }
+
+      @media (min-width: 1050px) {
+        margin-bottom: 152px;
+        padding: 0 10px;
+        width: calc(25% - 30px);
+      }
+
+      @media (min-width: 1700px) {
+        padding: 0 23px;
+      }
+    }
+
+    .engagement__items {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: wrap;
+      list-style: none;
+
+      @media (min-width: 500px) {
+        flex-direction: row;
+        margin-left: -30px;
+      }
+    }
+
+    .engagement__logo {
+      align-items: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-bottom: 23px;
+      min-height: 67px;
+
+      @media (min-width: 1050px) {
+        margin-bottom: 33px;
+      }
+    }
+
+    .engagement__text {
+      color: #9b9b9b;
+      font-family: var(--font-family-body);
+      font-size: 12px;
+      letter-spacing: 0;
+      line-height: (32/15);
+      opacity: 0.6;
+      text-align: center;
+
+      @media (min-width: 1400px) {
+        font-size: 15px;
+      }
+    }
+
+    .engagement__wrap {
+      margin: 0 auto;
+      padding-top: 0;
+      max-width: 1600px;
+      width: 81.25%;
+    }
+
+    /* // -- What we do -- // */
+
+    .wwd {
+      padding-bottom: 0;
+
+      @media (min-width: 1400px) {
+        padding-top: 0;
+      }
+    }
+
+    .wwd__col {
+      @media (min-width: 768px) {
+        width: calc(50% - 15px);
+      }
+    }
+
+    .wwd__col--snippet {
+      @media (min-width: 768px) {
+        margin-top: 147px; // line up with  baseline of first link (Brand)
+        width: calc(41.66666667% - 15px);
+      }
+
+      @media (min-width: 900px) {
+        margin-top: 153px;
+      }
+
+      @media (min-width: 1400px) {
+        margin-top: 211px;
+      }
+
+      @media (min-width: 1500px) {
+        margin-top: 209px;
+      }
+
+      @media (min-width: 1700px) {
+        margin-top: 239px;
+      }
+    }
+
+    .wwd__info {
+      max-width: 514px;
+    }
+
+    .wwd__info__copy {
+      /* // TODO: check styles to see if we can use .copy helper classes here */
+      color: #333;
+      font-family: var(--font-family-body);
+      font-size: 15px;
+      letter-spacing: 0;
+      line-height: 28px;
+
+      @media (min-width: 768px) {
+        max-width: 300px;
+      }
+
+      @media (min-width: 1500px) {
+        font-size: 18px;
+        max-width: 320px;
+      }
+    }
+
+    .wwd__info__title {
+      color: #333333;
+      display: block;
+      font-weight: normal;
+      letter-spacing: 0;
+      margin-bottom: 32px;
+      font-size: 24px;
+      line-height: 28px;
+
+      @media (min-width: 1500px) {
+        font-size: 30px;
+      }
+    }
+
+    .wwd__items {
+      color: #bcbcbc;
+      font-size: 24px;
+      letter-spacing: 0;
+      list-style: none;
+      margin-bottom: 100px;
+
+      @media (min-width: 900px) {
+        font-size: 32px;
+      }
+
+      @media (min-width: 1700px) {
+        font-size: 48px;
+      }
+    }
+
+    .wwd__item {
+      margin-bottom: 10px;
+
+      @media (min-width: 900px) {
+        margin-bottom: 20px;
+      }
+    }
+
+/*     // DEV helper for lining up columns text with baseline of first link and right col headline
+    // .wwd__item:first-child {
+    //   position: relative;
+
+    //   &:first-child:after {
+    //     background: red;
+    //     bottom: 10px;
+    //     content: "";
+    //     height: 1px;
+    //     left: 0;
+    //     position: absolute;
+    //     width: 100vw;
+    //   }
+    // }
+ */
+    .wwd__item--active {
+      color: #333;
+    }
+
+    .wwd__label {
+      color: #333333;
+      font-size: 15px;
+      letter-spacing: 0;
+      line-height: 30px;
+      margin-bottom: 35px;
+
+      @media (min-width: 1400px) {
+        margin-bottom: 65px;
+      }
+
+      @media (min-width: 1500px) {
+        font-size: 18px;
+        max-width: 320px;
+      }
+    }
+
+    .wwd__link {
+      color: inherit;
+      text-decoration: none;
+      transition: color 250ms ease-in-out;
+
+      &:hover {
+        color: #333;
+      }
+    }
+
+    .wwd__title {
+      margin-bottom: 46px;
+
+      @media (min-width: 1400px) {
+        margin-bottom: 55px;
+      }
+    }
+
+    .wwd__wrap {
+      @media (min-width: 768px) {
+        display: flex;
+        justify-content: space-between;
+      }
+    }
+
+    /* // -- Showcase -- // */
+    .showcases {
+      padding-bottom: 0;
+
+      @media (min-height: 1000px) and (min-width: 1700px) {
+        padding-bottom: 0;
+        padding-top: 0;
+      }
+    }
+
+    .showcase {
+      display: block;
+      margin-bottom: 50px;
+      padding-top: 50px;
+
+      &:last-of-type {
+        margin-bottom: 0;
+      }
+
+      @media (min-width: 1700px) {
+        margin-bottom: 150px;
+      }
+    }
+
+    .showcase:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .showcase__col {
+      @media (min-width: 768px) {
+        width: calc(50% - 15px);
+      }
+    }
+
+    .showcase__copy {
+      color: #333333;
+      font-size: 12px;
+      letter-spacing: 0;
+      line-height: (28/15);
+      margin-bottom: 35px;
+      max-width: 514px;
+
+      @media (min-width: 768px) {
+        width: 85%;
+      }
+
+      @media (min-width: 1400px) {
+        font-size: 15px;
+        padding-right: 30px;
+        width: 100%;
+      }
+
+      @media (min-width: 1700px) {
+        font-size: 20px;
+        line-height: (28/20);
+      }
+    }
+
+    .showcase__headline {
+      color: #bcbcbc;
+      font-weight: normal;
+      font-size: 12px;
+      letter-spacing: 0;
+      line-height: (30/15);
+      margin-bottom: 13px;
+
+      @media (min-width: 1400px) {
+        font-size: 15px;
+      }
+    }
+
+    .showcase__headline ~ .showcase__headline {
+      margin-top: 33px;
+    }
+
+    .showcase__image {
+      background-color: #9b9b9b;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      margin-bottom: 31px;
+
+      &:before {
+        content: "";
+        display: block;
+        padding-top: percentage(340px/400px);
+
+        @media (min-width: 768px) {
+          padding-top: percentage(
+            800px/570px
+          ); 
+          /* // start all images out as portrait until they get big enough as squares to look right with copy not getting taller than image */
+        }
+
+        @media (min-width: 1400px) {
+          padding-top: percentage(570px/570px);
+        }
+      }
+
+      @media (min-width: 768px) {
+        margin-bottom: 0;
+      }
+    }
+
+    .showcase__image--portrait {
+      @media (min-width: 1400px) {
+        &:before {
+          padding-top: percentage(800px/570px);
+        }
+      }
+    }
+
+    .showcase__info-wrap {
+      @media (min-width: 768px) {
+        margin-left: auto;
+        margin-right: auto;
+        min-width: 320px;
+        padding-right: 30px;
+        padding-top: 8.25%;
+      }
+
+      @media (min-width: 1900px) {
+        padding-top: 18%;
+      }
+    }
+
+    .showcase__items {
+      color: #bcbcbc;
+      font-family: var(--font-family-body);
+      font-size: 14px;
+      list-style: none;
+      letter-spacing: 0;
+
+      @media (min-width: 1400px) {
+        font-size: 17px;
+      }
+
+      @media (min-width: 1700px) {
+        font-size: 24px;
+      }
+    }
+
+    .showcase__item {
+      margin-bottom: 10px;
+
+      @media (min-width: 1500px) {
+        margin-bottom: 20px;
+      }
+    }
+
+    .showcase__list {
+      list-style: none;
+      font-size: 15px;
+      letter-spacing: 0;
+      line-height: (28/18);
+
+      @media (min-width: 1400px) {
+        font-size: 18px;
+      }
+    }
+
+    .showcase__list-item {
+    }
+
+    .showcase__media {
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .showcase__title {
+      display: block;
+      margin-bottom: 18px;
+
+      @media (min-width: 1000px) {
+        font-size: 48px;
+        margin-bottom: 28px;
+      }
+    }
+
+    .showcase__video {
+      bottom: 0;
+      overflow: hidden;
+      left: 0;
+      position: absolute;
+      right: 0;
+      top: 0;
+
+      &:before {
+        content: "";
+        display: block;
+        padding-top: percentage(340px/400px);
+
+        @media (min-width: 768px) {
+          padding-top: percentage(570px/570px);
+        }
+      }
+    }
+
+    .showcase__video--portrait {
+      @media (min-width: 768px) {
+        &:before {
+          padding-top: percentage(800px/570px);
+        }
+      }
+    }
+
+    .showcase__video video {
+      /* // TODO: fix so videos hold proper ratio of square/po */
+      height: 100%;
+      left: 50%;
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: auto;
+    }
+
+    .showcase__wrap {
+      @media (min-width: 768px) {
+        display: flex;
+        justify-content: space-between;
+      }
+    }
+
+    .showcase:nth-of-type(odd) .showcase__info-wrap {
+      @media (min-width: 768px) {
+        margin-left: 0;
+      }
+    }
+
+    .showcase:nth-of-type(even) .showcase__info-wrap {
+      @media (min-width: 768px) {
+        padding-right: 0;
+        width: 65.3%;
+      }
+    }
+
+    .showcase:nth-of-type(odd) .showcase__wrap {
+      flex-direction: row-reverse;
+    }
+
+    .showcase--last-light {
+      padding-bottom: 250px;
+
+      @media (min-width: 1700px) {
+        padding-bottom: 50px;
+      }
+    }
+
+    /* // -- Showcase Dark -- // */
+    .showcase--dark {
+      @include flush-gutters;
+      @include flush-gutters-padding;
+      background-color: #1b1b1b;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100vh;
+      padding-top: 0;
+
+      @media (min-width: 1400px) and (min-height: 1000px) {
+      }
+    }
+
+    .showcase--dark .showcase__wrap {
+      width: 100%;
+    }
+
+    .showcase__copy--dark {
+      color: inherit;
+      margin-bottom: 33px;
+    }
+
+    .showcase__title--dark {
+      color: inherit;
+    }
+
+    /* // -- People -- // */
+
+    .people {
+      @include section-padding(
+        $padding-top-large: null,
+        $padding-bottom: 100px,
+        $padding-bottom-large: null,
+        $padding-top: 100px
+      );
+
+      @media (min-width: 1400px) {
+        padding-top: 140px;
+      }
+    }
+
+    .people__copy {
+      color: #bcbcbc;
+      display: block;
+      font-size: 24px;
+      font-weight: normal;
+      letter-spacing: 0;
+      margin-bottom: 100px;
+      position: relative;
+
+      @media (min-width: 900px) {
+        font-size: 32px;
+      }
+
+      @media (min-width: 1050px) {
+        @include grid-cols(9);
+      }
+
+      @media (min-width: 1700px) {
+        font-size: 48px;
+      }
+    }
+
+    .people__items-wrap {
+      @media (min-width: 1050px) {
+        align-items: flex-end;
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    .people__items {
+      list-style-type: none;
+
+      @media (min-width: 500px) {
+        display: flex;
+        flex-wrap: wrap;
+        margin-left: -30px;
+      }
+    }
+
+    .people__item {
+      color: #9b9b9b;
+      font-family: var(--font-family-body);
+      font-size: 15px;
+      letter-spacing: 0;
+      line-height: (28/18);
+      margin-bottom: 50px;
+
+      @media (min-width: 500px) {
+        display: flex;
+        flex-wrap: wrap;
+        margin-left: 30px;
+        width: calc(50% - 30px);
+      }
+
+      @media (min-width: 750px) {
+        margin-bottom: 76px;
+        width: calc(33.333% - 30px);
+      }
+
+      @media (min-width: 1050px) {
+        width: calc(25% - 30px);
+
+        &:nth-child(1) {
+          margin-left: calc(25% + 30px);
+        }
+
+        &:nth-child(2n + 4) {
+          margin-left: calc(50% + 30px);
+        }
+      }
+
+      @media (min-width: 1400px) {
+        font-size: 18px;
+      }
+    }
+
+    .people__name {
+      color: #333333;
+      display: block;
+      font-weight: normal;
+      margin-bottom: 11px;
+      width: 100%;
+    }
+
+    .people__title {
+      margin-bottom: 30px;
+
+      @media (min-width: 900px) {
+        margin-bottom: 158px;
+      }
+    }
+
+    /* // -- Grid visualizer -- //å */
+    .grid-overlay {
+      bottom: 0;
+      display: flex;
+      left: 50%;
+      max-width: 1600px;
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      transform: translateX(-50%);
+      transform-origin: center top;
+      transition: all 400ms ease-in-out;
+      width: 81.25%;
+      z-index: 100;
+
+      &.grid_off {
+        opacity: 0;
+      }
+    }
+
+    .grid-overlay__col {
+      background-color: transparentize(green, 0.94);
+      margin-left: 30px;
+      transition: all 300ms ease-in-out;
+      width: 8.33333%;
+
+      &:first-child {
+        margin-left: 0;
+      }
+    }
+
+    .grid_off .grid-overlay__col {
+      transform: translateY(100%);
+
+      &--2,
+      &--6,
+      &--8,
+      &--10,
+      &--12 {
+        transition-delay: 150ms;
+      }
+
+      &--3,
+      &--5,
+      &--7,
+      &--9,
+      &--11 {
+        transition-delay: 100ms;
+      }
+    }
+
+    .grid-overlay__toggle {
+      background: none;
+      box-shadow: none;
+      border: 0;
+      bottom: 10px;
+      cursor: pointer;
+      height: 20px;
+      left: 10px;
+      opacity: 0.1;
+      outline: 0;
+      position: fixed;
+      transition: all 250ms ease-in-out;
+      width: 15px;
+      z-index: 100;
+
+      &:hover {
+        opacity: 0.2;
+
+        .grid-overlay__toggle__line {
+          transform: scaleY(1.3);
+        }
+      }
+
+      &__line {
+        background-color: green;
+        bottom: 0;
+        position: absolute;
+        height: 100%;
+        transform-origin: left bottom;
+        transition: all 250ms ease-in-out;
+        width: 3px;
+
+        &--1 {
+          left: 0;
+        }
+
+        &--2 {
+          margin-left: -1px;
+          left: 50%;
+          transition-delay: 150ms;
+        }
+
+        &--3 {
+          margin-left: -1px;
+          left: 100%;
+          transition-delay: 100ms;
+        }
+      }
+    }
+
+    .grid-overlay__toggle.grid_-off {
+      opacity: 0;
+    }
+
+    /* // -- News -- // */
+
+    .news {
+      padding-bottom: 260px;
+      padding-top: 50px;
+    }
+
+    @media (min-width: 1400px) {
+      .news {
+        padding-bottom: 280px;
+      }
+    }
+
+    .news__date {
+      color: #9b9b9b;
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0;
+      line-height: 1.7857142857;
+      margin-bottom: 10px;
+    }
+    @media (min-width: 1600px) {
+      .news__date {
+        font-size: 14px;
+      }
+    }
+
+    .news__header {
+      background-color: #fff;
+      margin-bottom: 75px;
+      position: relative;
+      z-index: 1;
+      height: 0;
+    }
+    @media (min-width: 900px) {
+      .news__header {
+        margin-bottom: 95px;
+      }
+    }
+    @media (min-width: 1050px) {
+      .news__header {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        margin-bottom: 0;
+        flex-shrink: 0;
+        margin-right: 30px;
+        width: calc((((100% - (11 * 30px)) / 12) * 4) + (30px * 3));
+      }
+      .news__header:before {
+        background-color: #fff;
+        bottom: -80px;
+        content: "";
+        position: absolute;
+        right: -1px;
+        top: 0;
+        width: 50vw;
+        z-index: -1;
+      }
+    }
+
+    .news__image {
+      background-color: #4a4a4a;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      margin-bottom: 25px;
+    }
+    @media (min-width: 1600px) {
+      .news__image {
+        margin-bottom: 42px;
+      }
+    }
+    .news__image:before {
+      content: "";
+      display: block;
+      padding-top: 85%;
+    }
+
+    .news__items {
+      display: flex;
+      list-style: none;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    .news__item {
+      animation: 300ms fadeIn ease-in-out 1 forwards;
+      flex-shrink: 0;
+      margin-left: 30px;
+      opacity: 0;
+      width: 100%;
+      /* // width: calc(100% - 30px); */
+    }
+
+    @media (min-width: 500px) {
+      .news__item {
+        margin-left: 30px;
+        width: calc(100% / 2 - 15px);
+      }
+    }
+
+    @media (min-width: 750px) {
+      .news__item {
+        margin-left: 30px;
+        width: calc(100% / 3 - 20px);
+      }
+    }
+
+    .news__items figure {
+      transition: all 0.25s ease;
+    }
+
+    .news__items figure.hidden {
+      opacity: 0;
+    }
+
+    .news__items figure.prev {
+      transition: all 0.25s ease;
+      transition-delay: 0.25s;
+    }
+
+    .news__items figure.prev.hidden {
+      transition: none;
+      transition-delay: none;
+      opacity: 0;
+    }
+
+    .news__name {
+      font-family: var(--font-family-body);
+      font-size: 15px;
+      font-weight: normal;
+      color: #333333;
+      letter-spacing: 0;
+      line-height: 1.5;
+    }
+    @media (min-width: 1600px) {
+      .news__name {
+        font-size: 24px;
+      }
+    }
+
+    .news__wrap {
+      width: 81.25%;
+    }
+    @media (min-width: 1050px) {
+      .news__wrap {
+        display: flex;
+      }
+    }
+
+    .news-carousel {
+      position: relative;
+      width: 100%;
+    }
+
+    @media (min-width: 1050px) {
+      .news-carousel {
+        left: calc(100% / 3 + 10px);
+      }
+    }
+
+    .news-carousel .news-carousel__btn {
+      background: none;
+      border: 0;
+      box-shadow: none;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .news-carousel .news-carousel__nav {
+      align-items: center;
+      border: 1px solid #bcbcbc;
+      bottom: -100px;
+      color: #bcbcbc;
+      display: flex;
+      justify-content: space-around;
+      font-size: 11px;
+      letter-spacing: 0.24px;
+      line-height: 30px;
+      min-width: 140px;
+      padding: 10px 5px;
+      position: absolute;
+      text-align: center;
+      width: calc((((100% - (11 * 30px)) / 12) * 3) + (30px * 2));
+      max-width: calc((((100% - (11 * 30px)) / 12) * 2) + (30px * 1.5));
+    }
+    .news-carousel .news-carousel__nav svg {
+      display: block;
+    }
+    @media (min-width: 1400px) {
+      .news-carousel .news-carousel__nav {
+        padding: 10px 25px;
+      }
+    }
+    @media (min-width: 1400px) {
+      .news-carousel .news-carousel__counter-wrap {
+        margin: 0 9px;
+      }
+    }
+    .news-carousel .news-carousel__counter {
+      display: inline-block;
+      text-align: center;
+    }
+    .news-carousel .news-carousel__counter--active {
+      color: #333333;
+      width: 17px;
+    }
+    .news-carousel .news-carousel__counter--separator {
+      width: 15px;
+    }
+    .news-carousel .news-carousel__counter--total {
+      width: 17px;
+    }
+    .news-carousel .flickity-button {
+      display: none;
+    }
+    .news-carousel .flickity-viewport {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* // -- Newsletter -- // */
+    .newsletter {
+      background-color: #3d3d45;
+      color: #fff;
+      padding: 120px 0 150px;
+      position: relative;
+
+      @media (min-width: 1400px) {
+        padding: 181px 0 203px;
+      }
+    }
+
+    .newsletter__form {
+      position: relative;
+
+      @media (min-width: 500px) {
+        @include grid-cols(12);
+      }
+
+      @media (min-width: 750px) {
+        @include grid-cols(10);
+      }
+
+      @media (min-width: 900px) {
+        @include grid-cols(8);
+      }
+
+      @media (min-width: 1200px) {
+        width: calc((((100% - (11 * 30px)) / 12) * 6) + (30px * 5) + 15px);
+      }
+    }
+
+    .newsletter__input {
+      @include title($font-size-largest: false);
+      background-color: transparent;
+      border-width: 0 0 1px;
+      color: inherit;
+      height: 64px;
+      outline: none;
+      display: block;
+      width: 100%;
+
+      @media (min-width: 1400px) {
+        height: 80px;
+      }
+    }
+
+    @keyframes blink {
+      0% {
+        opacity: 0;
+      }
+
+      50% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+      }
+    }
+
+    .newsletter__input:focus ~ .newsletter__blinker {
+      visibility: hidden;
+    }
+
+    .newsletter__blinker {
+      animation-duration: 1s;
+      animation-fill-mode: forwards;
+      animation-name: blink;
+      animation-iteration-count: infinite;
+      background-color: #fff;
+      height: 56px;
+      left: 0;
+      opacity: 0;
+      position: absolute;
+      top: 14px;
+      width: 2px;
+    }
+
+    .newsletter__input:focus + label {
+      top: -5px;
+      transform: scale(0.25);
+    }
+
+    .newsletter__label {
+      @include title($font-size-largest: false);
+      color: inherit;
+      left: 15px;
+      position: absolute;
+      top: 22px;
+      transform-origin: left top;
+      transition: all 300ms ease-in-out;
+
+      @media (min-width: 1400px) {
+        top: 10px;
+      }
+    }
+
+    .newsletter__wrap {
+      width: 81.25%;
+    }
+
+    input:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 80px #3d3d45 inset;
+      -webkit-text-fill-color: #fff !important;
+    }
+
+    .newsletter {
+      &:before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 0;
+        left: 0;
+        bottom: 0;
+        background: #0830ff;
+        transition: 300ms;
+      }
+
+      &.success {
+        &:before {
+          height: 100%;
+        }
+      }
+    }
+
+    .newsletter__form {
+      transition: all 300ms ease-in-out;
+
+      .newsletter.success & {
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+    }
+
+    label.focus {
+      top: -5px;
+      transform: scale(0.25);
+    }
+
+    .newsletter__messages--success {
+      font-family: var(--font-family-body);
+      font-size: 32px;
+      left: 50%;
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 1600px;
+      width: 82.5%;
+      opacity: 0;
+      pointer-events: none;
+      position: absolute;
+      top: 50%;
+      transform: translate3d(0, 40px, 0);
+      transform: translate3d(-50%, 40px, 0);
+      transition: all 300ms ease-in-out 150ms;
+
+      .footer.in-view .newsletter.success & {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translate3d(-50%, -50%, 0);
+      }
+    }
+
+    .newsletter__messages--error {
+      transition: 300ms;
+      opacity: 0;
+      visibility: hidden;
+      color: #fff;
+      position: absolute;
+      bottom: -60px;
+
+      &.show {
+        opacity: 1;
+        visibility: visible;
+        bottom: -40px;
+      }
+
+      a {
+        color: #fff;
+        text-decoration: none;
+      }
+    }
+
+    /* // -- Footer -- // */
+    .footer {
+      background-color: #000;
+      overflow: hidden;
+    }
+
+    .footer[data-scroll-item] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .footer__copyright {
+      color: #ffffff;
+      flex-basis: 100%;
+      flex-shrink: 0;
+      font-family: var(--font-family-body);
+      font-size: 12px;
+      line-height: 20px;
+    }
+
+    .footer__email,
+    .footer__social-link {
+      color: inherit;
+      text-decoration: none;
+      transition: all 250ms ease-in-out;
+
+      &:focus,
+      &:hover {
+        opacity: 0.5;
+      }
+    }
+
+    .footer__email {
+      display: inline-block;
+      margin-bottom: 33px;
+      margin-top: 2px;
+    }
+
+    .footer__info {
+      @media (min-width: 1400px) {
+        margin-right: 30px;
+        @include grid-cols(3);
+      }
+    }
+
+    .footer__intro {
+      display: block;
+      font-weight: normal;
+    }
+
+    .footer__locations {
+      margin-bottom: 44px;
+    }
+
+    .footer__social-items {
+      list-style: none;
+      margin-bottom: 44px;
+    }
+
+    .footer__wrap {
+      background-color: #000;
+      color: #fff;
+      font-size: 18px;
+      line-height: 28px;
+      padding: 141px 9.375%;
+      position: relative;
+      width: 100%;
+
+      @media (min-width: 1400px) {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      @media (min-width: 1600px) {
+        font-size: 20px;
+        line-height: 30px;
+        padding-left: 0;
+        padding-right: 0;
+        width: 82.5%;
+      }
+    }
+
+    .footer__social-item + .footer__social-item {
+      margin-top: 2px;
+    }
+
+    .logo--footer {
+      position: absolute;
+      top: 146px;
+      right: 9.375%;
+      z-index: 1;
+
+      [fill="#fff"] {
+        fill: var(--color-blue);
+      }
+    }
+
+    .footer__wrap > *,
+    .newsletter__form {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 600ms ease-out;
+      transition: opacity 400ms ease-out, transform 700ms ease-out;
+
+      .footer.in-view & {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* // -- Image Carousel -- // */
+    .image-carousel {
+      margin-bottom: 30px;
+      opacity: 0;
+
+      @media (min-width: 768px) {
+        margin-bottom: 0;
+      }
+
+      &.revealed {
+        transition: all 0.25s ease;
+        opacity: 1;
+      }
+
+      &__image {
+        width: 100%;
+      }
+
+      .flickity-button {
+        display: none;
+      }
+
+      .flickity-page-dots {
+        bottom: -29px;
+        display: flex;
+        left: 50%;
+        justify-content: center;
+        margin: 0 auto;
+        min-width: 260px;
+        transform: translateX(-50%);
+        width: calc(100% - 130px);
+
+        @media (min-width: 900px) {
+          bottom: -63px; 
+          /* // sits 30px below image */
+        }
+
+        @media (min-width: 1700px) {
+          bottom: -73px;
+           /* // sits 40px below image */
+        }
+
+        &.in-view {
+          @media (min-width: 768px) {
+            .dot {
+              margin: 0;
+            }
+          }
+        }
+
+        .dot {
+          background: none;
+          border: 0;
+          border-radius: 0;
+          box-shadow: none;
+          flex-basis: 12.5%;
+          height: 60px;
+          margin: 0 20px 0 0;
+          opacity: 1;
+          position: relative;
+          transition: all 400ms ease-in-out;
+
+          &:last-child {
+            margin: 0;
+          }
+
+          @media (min-width: 1700px) {
+            height: 40px;
+          }
+
+          /* // line */
+          &:after {
+            background-color: #cdcdcd;
+            bottom: 30px;
+            content: "";
+            height: 4px;
+            position: absolute;
+            right: 0;
+            left: 0;
+            transform-origin: center;
+            transform: scaleY(0.5);
+            transition: transform 250ms ease;
+          }
+
+          &:hover:after {
+            transform: scaleY(1);
+          }
+
+          &.is-selected:after {
+            background-color: #333333;
+          }
+        }
+      }
+
+      &:hover {
+        .flickity-page-dots {
+          .dot {
+            margin: 0 20px 0 0;
+
+            &:last-child {
+              margin: 0;
+            }
+          }
+        }
+      }
+
+      &:before {
+        content: " ";
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: calc(100% + 60px);
+      }
+    }
+
+    /* // -- Scroll Effects -- // */
+    [data-scroll-item] {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 600ms ease-out;
+      transition: opacity 450ms ease-out, transform 800ms ease-out;
+
+      &.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* // -- Page background scroll effects -- // */
+    .bg__item {
+      background-position: center !important;
+      background-repeat: no-repeat !important;
+      background-size: cover !important;
+      bottom: 0;
+      left: 0;
+      opacity: 0;
+      pointer-events: none;
+      position: fixed;
+      right: 0;
+      top: 0;
+      transition: all 450ms ease-in-out;
+    }
+
+    /* // .bg__item--slide-up.bg__item--active {
+    //   transform: translate3d(0, 100%, 0);
+    // } */   
+
+    .bg__item--active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* // -- Mobile Menu -- // */
+    $menu-color: #fff;
+    $menu-height: 20px;
+    $menu-width: 30px;
+    $menu-line-thickness: 1px;
+
+    .header__menu {
+      background: none;
+      border: 0;
+      box-shadow: 0;
+      display: inline-block;
+      height: $menu-height;
+      outline: 0;
+      position: relative;
+      transition: opacity 0.25s 1.15s ease-in-out, transform 0.75s 1.25s;
+      width: $menu-width;
+
+      @media (min-width: 800px) {
+        display: none;
+      }
+    }
+
+    .header__menu-line {
+      background-color: $menu-color;
+      height: $menu-line-thickness;
+      left: 0;
+      position: absolute;
+      width: 100%;
+    }
+
+    .header__menu-line--01 {
+      top: 0;
+
+      .menu--active & {
+        transform: translateY(-50%);
+        top: 50%;
+        opacity: 0;
+      }
+    }
+
+    .header__menu-line--01,
+    .header__menu-line--04 {
+      transition: all 0.15s 0.0875s ease-in-out,
+        background-color 0.2s ease-in-out;
+
+      .menu--active & {
+        transition: all 0.0875s ease-in-out, background-color 0.2s ease-in-out,
+          opacity 0.0875s 0.0875s ease-in-out;
+      }
+    }
+
+    .header__menu-line--02,
+    .header__menu-line--03 {
+      margin-top: (-$menu-line-thickness / 2);
+      top: 50%;
+      transition: background-color 0.2s ease-in-out, transform 0.15s ease-in-out,
+        opacity 0s 0.15s;
+
+      .menu--active & {
+        transition: background-color 0.2s ease-in-out,
+          transform 0.15s 0.0875s ease-in-out;
+      }
+    }
+
+    .header__menu-line--02 {
+      .menu--active & {
+        transform: rotate(45deg);
+      }
+    }
+
+    .header__menu-line--03 {
+      .menu--active & {
+        transform: rotate(-45deg);
+      }
+    }
+
+    .header__menu-line--04 {
+      bottom: 0;
+
+      .menu--active & {
+        transform: translateY(50%);
+        bottom: 50%;
+        opacity: 0;
+      }
+    }
+
+    /* // mobile menu background */
+    .mobile-menu__bg {
+      background-color: transparentize(#151515, 0.05);
+      bottom: 0;
+      left: 0;
+      position: fixed;
+      right: 0;
+      top: 0;
+      transform: translateY(-150%);
+      transition: transform 300ms ease-out;
+      z-index: 1;
+
+      .menu--active & {
+        transform: translateY(0);
+        transition-delay: 300ms;
+      }
+
+      .menu--active[data-menu-button-type="scroll"] & {
+        transform: translateY(80px);
+      }
+    }
+
+    /* // Menu */
+    .mobile-menu {
+      align-items: center;
+      animation: none;
+      bottom: 0;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      left: 0;
+      overflow: auto;
+      pointer-events: none;
+      position: fixed;
+      right: 0;
+      text-align: center;
+      top: 80px;
+      z-index: 2;
+
+     /*  // .menu--active--top & {
+      //   transition-delay: 450ms;
+      // } */
+
+      .menu--active & {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translate3d(0, 0, 0);
+      }
+
+      @media (min-width: 800px) {
+        display: none;
+      }
+    }
+
+    .mobile-menu__link {
+      display: block;
+      font-family: var(--font-family-body);
+      font-size: 7vh;
+      font-size: 24px;
+      line-height: 1.4;
+      margin: 0;
+      opacity: 0;
+      transition: all 300ms ease-out;
+      transform: translate3d(0, 30px, 0);
+
+      .menu--active & {
+        opacity: 1;
+        transform: translateY(0);
+
+        @for $i from 1 through 6 {
+          /* &:nth-of-type(#{$i}) {
+            transition-delay: #{400ms + (50ms * $i)};
+          } */
+        }
+      }
+
+      &:hover {
+        color: #151515;
+
+        &:before {
+          height: 52px;
+        }
+      }
+
+      + .mobile-menu__link {
+        margin: 20px auto 0;
+      }
+
+      @media (min-height: 500px) and (min-width: 320px) {
+        font-size: 27px;
+      }
+
+      @media (min-height: 500px) and (min-width: 420px) {
+        font-size: 36px;
+
+        + .mobile-menu__link {
+          margin-top: 25px;
+        }
+      }
+
+      @media (min-height: 600px) and (min-width: 600px) {
+        font-size: 36px;
+      }
+
+      @media (min-height: 500px) {
+        /* // font-size: 36px; */
+
+        &:hover:before {
+          height: 70px;
+        }
+      }
+
+      /* // @media (min-height: 600px) {
+      //   font-size: 36px;
+      // } */
+    }
+
+    .nav-scroll {
+      display: none;
+
+      @media (min-width: 800px) {
+        display: block;
+      }
+    }
+
+    .fixed-container {
+      z-index: 10;
+      width: 100%;
+      position: fixed;
+      bottom: 40px;
+
+      .wrap {
+        @include wrap;
+        position: relative;
+        width: 81.25%;
+      }
+    }
+
+    .btn-scroll,
+    .btn-top {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      color: white;
+      text-decoration: none;
+      transform: rotate(90deg) translate(0%, 100%);
+      transform-origin: 100% 100%;
+
+      &.disabled {
+        pointer-events: none;
+      }
+    }
+  </style>
+
+  <script type="module" is:inline>
+    const $gridToggleBtn = document.querySelector("[data-grid-toggle]");
+    const $gridOverlay = document.querySelector("[data-grid-overlay]");
+
+    $gridToggleBtn.addEventListener("click", toggleGrid);
+    function toggleGrid() {
+      $gridOverlay.classList.toggle("grid_off");
+      $gridToggleBtn.classList.toggle("grid_off");
+    }
+
+    // Start Rellax
+    const rellax = new Rellax(".rellax", {
+      // callback: function(positions) {}
+    });
+
+    let _isMenuCliked = false;
+
+    // Close menu after clicking link
+    const $menuLinks = document.querySelectorAll("[data-mobile-menu-link]");
+    const events = ["click", "touchend"];
+    $menuLinks.forEach((el) => {
+      events.forEach((event) => {
+        el.addEventListener(event, () => {
+          _isMenuCliked = true;
+
+          setTimeout(() => {
+            document.documentElement.classList.remove("menu--active");
+            _isMenuCliked = false;
+          }, 250);
+        });
+      });
+    });
+
+    const $mobileMenuToggleBtns = document.querySelectorAll(
+      "[data-mobile-menu-button]"
+    );
+    $mobileMenuToggleBtns.forEach((el) => {
+      el.addEventListener("click", (event) => {
+        toggleMobileMenu(event);
+      });
+    });
+
+    // -- News Carousel -- //
+    // import Flickity from 'flickity';
+    // import imagesLoaded from 'imagesloaded';
+
+    class NewsCarousel {
+      constructor(el) {
+        const news = document.querySelectorAll(".news");
+
+        imagesLoaded(news, () => {
+          this.init(el);
+        });
+
+        this.itemIndex = 0;
+      }
+
+      init(el) {
+        el.classList.add("revealed");
+
+        this.newsItem = ".news__item";
+
+        this.counter(el);
+
+        this.carousel = new Flickity(el, {
+          contain: true,
+          pageDots: false,
+          cellAlign: "left",
+          cellSelector: this.newsItem,
+          draggable: false,
+          wrapAround: true,
+          on: {
+            change: (index) => {
+              this.$active.innerHTML = `0${index + 1}`;
+            },
+          },
+        });
+
+        const btnPrev = el.querySelector(".news-carousel__btn-prev");
+        const btnNext = el.querySelector(".news-carousel__btn-next");
+
+        btnPrev.addEventListener("click", () => {
+          let prevIndex;
+
+          if (this.carousel.selectedIndex <= 0) {
+            prevIndex = this.carousel.cells.length - 1;
+          } else {
+            prevIndex = this.carousel.selectedIndex - 1;
+          }
+
+          el.querySelectorAll(".news__item")
+            [prevIndex].querySelector("figure")
+            .classList.add("prev");
+          el.querySelectorAll(".news__item")
+            [prevIndex].querySelector("figure")
+            .classList.add("hidden");
+
+          this.carousel.previous();
+
+          setTimeout(() => {
+            const activeIndex = this.carousel.selectedIndex;
+
+            el.querySelectorAll(".news__item").forEach((item, i) => {
+              const figure = item.querySelector("figure");
+
+              figure.classList.remove("hidden");
+            });
+          }, 250);
+        });
+
+        btnNext.addEventListener("click", () => {
+          const activeIndex = this.carousel.selectedIndex;
+
+          el.querySelectorAll(".news__item").forEach((item, i) => {
+            const figure = item.querySelector("figure");
+
+            figure.classList.remove("prev");
+
+            if (i === activeIndex) {
+              figure.classList.add("hidden");
+            } else {
+              figure.classList.remove("hidden");
+            }
+          });
+
+          setTimeout(() => {
+            this.carousel.next();
+          }, 250);
+        });
+      }
+
+      counter(el) {
+        this.$active = el.querySelector("[data-news-carousel-active]");
+        this.$total = el.querySelector("[data-news-carousel-total]");
+        this.totalLength = el.querySelectorAll(this.newsItem).length;
+        this.$total.innerHTML = `0${this.totalLength}`;
+      }
+    }
+
+    // export default NewsCarousel;
+
+    // Initialize the News Carousels
+    const newsCarouselElements = document.querySelectorAll(".news-carousel");
+
+    newsCarouselElements.forEach((el, i) => {
+      new NewsCarousel(el);
+    });
+
+    // -- Image Carousel -- //
+    class ImageCarousel {
+      constructor(el) {
+        imagesLoaded(
+          el,
+          {
+            background: ".image-carousel__image",
+          },
+          () => {
+            this.init(el);
+            scrollies.updateSettings();
+          }
+        );
+      }
+
+      init(el) {
+        el.classList.add("revealed");
+
+        const $imgs = el.querySelector("img");
+
+        const thisClass = this;
+        this.carousel = new Flickity(el, {
+          wrapAround: true,
+          on: {
+            scroll: function () {
+              // const $imgs = this.slider.querySelectorAll('.image-carousel__image')
+              // // console.log('scroll() $imgs', $imgs)
+              // console.log('this:', this)
+              // // console.log(x)
+              // this.slides.forEach(( slide, i ) => {
+              //   const img = $imgs[i];
+              //   const x = ( slide.target + this.x ) * -1/3;
+              //   console.log('slide:', slide)
+              //   img.style.transform = 'translateX( ' + x  + 'px)';
+              // })
+            },
+          },
+        });
+      }
+    }
+
+    // Initiallie the Image Carousels
+    const imageCarouselElements = document.querySelectorAll(".image-carousel");
+
+    imageCarouselElements.forEach((el, i) => {
+      new ImageCarousel(el);
+    });
+
+    // -- Native Smooth Scrolling -- //
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", function (e) {
+        e.preventDefault();
+        const timeout = _isMenuCliked ? 250 : 0;
+        const hash = anchor.getAttribute("href");
+        const elTop =
+          document.querySelector(hash).getBoundingClientRect().top +
+          window.pageYOffset;
+
+        setTimeout(() => {
+          scrollTo(document.documentElement, elTop - 100, 600);
+          enableScroll();
+        }, timeout);
+      });
+    });
+
+    // -- Scroll Backgrounds -- //
+    class ScrollEffects {
+      constructor(el) {
+        this.el = el;
+        this.scrollClass = "in-view";
+        this.scrollTops = [];
+        this.$scrollEls = document.querySelectorAll(this.el);
+        this.scrollElsCount = this.$scrollEls.length;
+        this.$scrollShowNavEl = document.querySelector(
+          "[data-scrolling-up-show-nav]"
+        );
+        this.$scrollNav = document.querySelector("[data-header-scroll]");
+
+        if (this.scrollElsCount > 0) {
+          this.buildPageBackgrounds();
+          this.updateSettings();
+          this.attachEvents();
+        }
+      }
+
+      updateSettings() {
+        this.winHeight = window.innerHeight;
+        this.scrollOffset = this.winHeight * 0.65;
+        this.pageBgScrollOffset = this.winHeight * 0.65;
+        this.$scrollEls = document.querySelectorAll(this.el);
+      }
+
+      attachEvents() {
+        this.lastScrollTop = 0;
+
+        // this.setScrollTops()
+        // this.onResize()
+        this.parallaxUpdateSettings("[data-parallax]");
+
+        this.onScroll();
+
+        window.addEventListener("scroll", () => {
+          // this.parallax()
+          this.onScroll();
+        });
+
+        // Only run stuff after resize is done
+        window.addEventListener("resize", () => {
+          clearTimeout(this.resizeTimer);
+
+          // Only do stuff when resizing is done
+          this.resizeTimer = setTimeout(() => {
+            // this.onResize()
+            // console.log('resizing is done')
+          }, 250);
+        });
+      }
+
+      addClassToInViewItem() {
+        this.$scrollEls.forEach((el, i) => {
+          if (this.lastScrollY + this.scrollOffset >= this.getOffsetTop(el)) {
+            el.classList.add("in-view");
+          } else {
+            el.classList.remove("in-view");
+          }
+        });
+      }
+
+      buildPageBackgrounds() {
+        this.$pageBackgrounds = document.querySelector("[data-page-bgs]");
+
+        this.$scrollBackgroundEls = document.querySelectorAll(
+          "[data-scroll-item-bg]"
+        );
+
+        this.$scrollBackgroundEls.forEach((el, i) => {
+          const $div = document.createElement("div");
+
+          $div.setAttribute("data-page-bg", i);
+          $div.classList.add("bg__item");
+          $div.style.background = el.dataset.scrollItemBg;
+
+          // if (el.getAttribute('data-scroll-item-bg-slide-up') !== undefined) {
+          //   $div.setAttribute('data-page-bg-slide-up', i)
+          //   $div.classList.add('bg__item--slide-up')
+          // }
+
+          this.$pageBackgrounds.appendChild($div);
+        });
+
+        this.$pageBackgroundEls =
+          this.$pageBackgrounds.querySelectorAll("[data-page-bg]");
+      }
+
+      revealNavOnScroll() {
+        if (
+          this.scrollDirection === "up" &&
+          this.lastScrollY >= this.getOffsetTop(this.$scrollShowNavEl)
+        ) {
+          this.$scrollNav.classList.add("header-scroll--reveal");
+        } else {
+          this.$scrollNav.classList.remove("header-scroll--reveal");
+        }
+      }
+
+      setScrollDirection() {
+        if (this.lastScrollY > this.lastScrollTop) {
+          this.scrollDirection = "down";
+        } else {
+          this.scrollDirection = "up";
+        }
+
+        this.lastScrollTop = this.lastScrollY;
+      }
+
+      parallaxUpdateSettings(els) {
+        this.parallaxEls = document.querySelectorAll(els);
+        this.parallaxSettings = [];
+
+        this.parallaxEls.forEach((el, i) => {
+          this.parallaxSettings[i] = {
+            max: parseFloat(el.dataset.parallaxMax) || 30,
+            power: parseFloat(el.dataset.parallax) || 4,
+          };
+        });
+
+        // console.log('parallaxSettings[]:', this.parallaxSettings)
+      }
+
+      parallax(els) {
+        this.parallaxEls.forEach((el, i) => {
+          const elStyles = el.style;
+          const elTop = Math.min(
+            this.parallaxSettings[i].max,
+            this.lastScrollY / this.parallaxSettings[i].power
+          );
+
+          elStyles.transform = `translate3d(0, ${elTop}px, 0)`;
+          elStyles.transitionDuration = "0ms";
+          elStyles.transitionDelay = "0ms";
+        });
+      }
+
+      setScrollTops() {
+        this.$scrollEls.forEach((el, i) => {
+          this.scrollTops[i] = this.getOffsetTop(el);
+
+          el.dataset.scrollItem = i;
+          el.dataset.scrollOffsetTop = this.scrollTops[i];
+        });
+      }
+
+      updatePageBackgrounds() {
+        this.$scrollBackgroundEls.forEach((el, i) => {
+          if (
+            this.lastScrollY + this.pageBgScrollOffset >=
+            this.getOffsetTop(el)
+          ) {
+            this.$pageBackgroundEls[i].classList.add("bg__item--active");
+          } else {
+            this.$pageBackgroundEls[i].classList.remove("bg__item--active");
+          }
+        });
+      }
+
+      // get offsetTop of element
+      getOffsetTop(el) {
+        return el.getBoundingClientRect().top + this.lastScrollY;
+      }
+
+      onScroll() {
+        this.lastScrollY = window.pageYOffset;
+        this.parallax();
+        this.setScrollDirection();
+        this.requestTick();
+      }
+
+      animateOnScroll() {
+        this.revealNavOnScroll();
+        this.addClassToInViewItem();
+        this.updatePageBackgrounds();
+
+        // allow further rAFs to be called
+        this.isTicking = false;
+      }
+
+      // Reset stuff after resizing is done
+      onResize() {
+        this.updateSettings();
+        // this.setScrollTops()
+        this.requestTick();
+      }
+
+      // Calls rAF if it's not already been done already
+      requestTick() {
+        if (!this.isTicking) {
+          requestAnimationFrame(() => {
+            // this.setScrollTops()
+            this.animateOnScroll();
+          });
+
+          this.isTicking = true;
+        }
+      }
+
+      // Play/Pause videos when they are in/out of view
+      toggleVideos(toggleState) {
+        const $video = this.$activeItem.querySelector(
+          "[data-video-play-in-view]"
+        );
+
+        if (!$video) return;
+
+        if (toggleState === "play" && $video.paused) {
+          $video.play();
+        } else if (toggleState === "pause" && !$video.paused) {
+          $video.pause();
+        }
+      }
+    }
+
+    const scrollies = new ScrollEffects(
+      "[data-scroll-item], .flickity-page-dots"
+    );
+
+    class NewsLetterSignUp {
+      constructor(selectorQuery) {
+        this.section = document.querySelector(selectorQuery);
+        this.form = document.querySelector("#newsletter__form");
+        this.email = document.querySelector("#newsletter__email");
+        this.submit = document.querySelector("#newsletter__submit");
+        this.success = document.querySelector(".newsletter__messages--success");
+        this.error = document.querySelector(".newsletter__messages--error");
+
+        this.init();
+      }
+
+      init() {
+        this.form.addEventListener("keydown", this.checkFormSubmit.bind(this));
+
+        const events = ["input", "paste", "scroll"];
+
+        events.forEach((event) => {
+          this.email.addEventListener(event, () => {
+            this.validateEmail();
+            this.checkFocus();
+          });
+        });
+      }
+
+      checkFormSubmit(e) {
+        if (e && e.keyCode == 13) {
+          this.submitForm(e);
+        }
+      }
+
+      checkFocus() {
+        const emailId = this.email.getAttribute("id");
+        const label = document.querySelector(`label[for="${emailId}"]`);
+        this.email.value.length > 0
+          ? label.classList.add("focus")
+          : label.classList.remove("focus");
+      }
+
+      isValidEmail(email) {
+        const re =
+          /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        return re.test(email);
+      }
+
+      validateEmail() {
+        this.error.classList.remove("show");
+
+        let error = false;
+
+        if (this.email.value.length > 0) {
+          if (!this.isValidEmail(this.email.value)) {
+            error = true;
+            this.error.classList.add("show");
+            this.error.innerHTML = "Please input a valid email address.";
+          } else {
+            this.error.classList.remove("show");
+            error = false;
+          }
+        } else if (this.email.value === "") {
+          error = true;
+          this.error.classList.add("show");
+          this.error.innerHTML = "Please input an email address.";
+        } else {
+          this.error.classList.remove("show");
+          error = false;
+        }
+
+        return error;
+      }
+
+      successMessage() {
+        this.error.innerHTML = "";
+        this.section.classList.add("success");
+      }
+
+      submitForm(e) {
+        e.preventDefault();
+
+        const checkEmail = this.validateEmail();
+
+        if (!checkEmail) {
+          this.successMessage();
+        }
+      }
+    }
+
+    const newsletter = new NewsLetterSignUp(".newsletter");
+
+    // -- Global functions (These should get refactored later) -- //
+
+    function scrollTo(element, to, duration) {
+      if (duration <= 0) return;
+      const difference = to - element.scrollTop;
+      const perTick = (difference / duration) * 10;
+
+      setTimeout(function () {
+        element.scrollTop = element.scrollTop + perTick;
+        if (element.scrollTop === to) return;
+        scrollTo(element, to, duration - 10);
+      }, 10);
+    }
+
+    // left: 37, up: 38, right: 39, down: 40,
+    // spacebar: 32, pageup: 33, pagedown: 34, end: 35, home: 36
+    const scollKeys = { 37: 1, 38: 1, 39: 1, 40: 1 };
+
+    function scrollPreventDefault(e) {
+      e = e || window.event;
+      if (e.preventDefault) e.preventDefault();
+      e.returnValue = false;
+    }
+
+    function preventDefaultForScrollKeys(e) {
+      if (scollKeys[e.keyCode]) {
+        scrollPreventDefault(e);
+        return false;
+      }
+    }
+
+    function disableScroll() {
+      if (window.addEventListener)
+        // older FF
+        window.addEventListener("DOMMouseScroll", scrollPreventDefault, false);
+      window.onwheel = scrollPreventDefault; // modern standard
+      window.onmousewheel = document.onmousewheel = scrollPreventDefault; // older browsers, IE
+      window.ontouchmove = scrollPreventDefault; // mobile
+      document.onkeydown = preventDefaultForScrollKeys;
+    }
+
+    function enableScroll() {
+      if (window.removeEventListener)
+        window.removeEventListener(
+          "DOMMouseScroll",
+          scrollPreventDefault,
+          false
+        );
+      window.onmousewheel = document.onmousewheel = null;
+      window.onwheel = null;
+      window.ontouchmove = null;
+      document.onkeydown = null;
+    }
+
+    function toggleMobileMenu(event) {
+      const buttonType = event.target.closest("[data-mobile-menu-button]")
+        .dataset.mobileMenuButton; // we have one button in header and one in scroll header
+      const $page = document.documentElement;
+
+      // $page.dataset.menuButtonType = buttonType
+
+      if ($page.classList.contains("menu--active")) {
+        $page.dataset.menuButtonType = "";
+        console.log("menu--active");
+        enableScroll();
+      } else {
+        if (buttonType === "top") {
+          disableScroll();
+
+          $page.classList.add("menu--active--top");
+        }
+
+        $page.dataset.menuButtonType = buttonType;
+      }
+
+      $page.classList.toggle("menu--active");
+    }
+
+    /**
+     * Start Patrick Stuff
+     **/
+    /* 
+const btnScroll = document.querySelector('.btn-scroll')
+const btnTop = document.querySelector('.btn-top')
+const charsScroll = new SplitText('.btn-scroll', { type: 'chars'}).chars
+const charsTop = new SplitText('.btn-top', { type: 'chars'}).chars
+
+let scrollBtnShown = false
+
+TweenMax.set(charsScroll, {x: 5, y: 10, opacity: 0})
+TweenMax.set(charsTop, {x: 5, y: 10, opacity: 0})
+
+setTimeout(() => {
+  showBtnScroll()
+}, 1500)
+
+function showBtnScroll () {
+  if (!scrollBtnShown) {
+    TweenMax.staggerTo(charsScroll, .5, {x: 0, y: 0, opacity: 1, ease: Back.easeOut.config(1.7), delay:0.5}, 0.1)
+    TweenMax.staggerTo(charsTop, .5, {x: 5, y: -10, opacity: 0, ease: Back.easeOut.config(1.7)}, 0.1)
+    btnScroll.classList.remove('disabled')
+    btnTop.classList.add('disabled')
+    scrollBtnShown = true
+  }
+}
+
+function hideBtnScroll () {
+  if (scrollBtnShown) {
+    TweenMax.staggerTo(charsScroll, .5, {x: 5, y: -10, opacity: 0, ease: Back.easeOut.config(1.7)}, 0.1)
+    TweenMax.staggerTo(charsTop, .5, {x: 0, y: 0, opacity: 1, ease: Back.easeOut.config(1.7), delay:0.5}, 0.1)
+    btnScroll.classList.add('disabled')
+    btnTop.classList.remove('disabled')
+    scrollBtnShown = false
+  }
+}
+
+window.addEventListener('scroll', () => {  
+  if (window.pageYOffset > 100) {
+    hideBtnScroll()
+  } else {
+    showBtnScroll ()
+  }
+}) */
+  </script>
+  <!--  --><!-- <AccordionKevin /> --><!-- <ParallaxOrbCss /> --><!-- <SimpleButtonHoverEffect /> --><!-- <MarqueeCss /> --><!-- <MetalBrushButton /> --><!-- <BlobIdleAnimation /> --><!-- <ModalBasicAnimation /> --><!-- <BlurBackgroundBlob /> --><!-- template --><!-- <TwinTowers /> --><!-- <ArtCanvasLayout />
+	<BackToTop />
+	<MastheadAspectRatio />
+	<MastheadTemplate />
+	<NavResponsive /> --><!-- </Layout> --><!-- Layout/ causing issue with haswell-bootstrap min-height on cols --><!-- <DraftPetrosains /> --><!-- <div class="popup-gallery demo-popup-gallery">
+	<a href="http://farm9.staticflickr.com/8242/8558295633_f34a55c1c6_b.jpg" title="The Cleaner"><img src="http://farm9.staticflickr.com/8242/8558295633_f34a55c1c6_s.jpg" alt="img"></a>
+	<a href="http://farm9.staticflickr.com/8382/8558295631_0f56c1284f_b.jpg" title="Winter Dance"><img src="http://farm9.staticflickr.com/8382/8558295631_0f56c1284f_s.jpg" alt="img"></a>
+	<a href="http://farm9.staticflickr.com/8225/8558295635_b1c5ce2794_b.jpg" title="The Uninvited Guest"><img src="http://farm9.staticflickr.com/8225/8558295635_b1c5ce2794_s.jpg" alt="img"></a>
+	<a href="http://farm9.staticflickr.com/8383/8563475581_df05e9906d_b.jpg" title="Oh no, not again!"><img src="http://farm9.staticflickr.com/8383/8563475581_df05e9906d_s.jpg" alt="img"></a>
+	<a href="http://farm9.staticflickr.com/8235/8559402846_8b7f82e05d_b.jpg" title="Swan Lake"><img src="http://farm9.staticflickr.com/8235/8559402846_8b7f82e05d_s.jpg" alt="img"></a>
+	<a href="http://farm9.staticflickr.com/8235/8558295467_e89e95e05a_b.jpg" title="The Shake"><img src="http://farm9.staticflickr.com/8235/8558295467_e89e95e05a_s.jpg" alt="img"></a>
+	<a href="http://farm9.staticflickr.com/8378/8559402848_9fcd90d20b_b.jpg" title="Who's that, mommy?"><img src="http://farm9.staticflickr.com/8378/8559402848_9fcd90d20b_s.jpg" alt="img"></a>
+				 </div> --><!-- <HaswellIndex /> --><!-- <BlogRightSidebar /> -->
+  <!-- <Layout>
+	<GsapLandingPage />
+> -->
+</Layout>

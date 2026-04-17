@@ -1,0 +1,148 @@
+---
+// src/components/ColorPalette.astro
+// This component displays a color swatch and provides buttons to copy the color's HEX and RGB codes.
+
+interface Props {
+  /** The HEX color code to display (e.g., "#ff0000"). */
+  hex: string;
+  class?: string;
+}
+
+const { hex, class: className } = Astro.props;
+
+/**
+ * Determines whether to use light or dark text based on the luminance of the background color
+ * for optimal contrast.
+ * @param hexColor The hex color string.
+ * @returns 'text-black' for light backgrounds, 'text-white' for dark backgrounds.
+ */
+const getTextColorClass = (hexColor: string): "text-black" | "text-white" => {
+  const cleanHex = hexColor.replace("#", "");
+  const r = parseInt(cleanHex.substring(0, 2), 16);
+  const g = parseInt(cleanHex.substring(2, 4), 16);
+  const b = parseInt(cleanHex.substring(4, 6), 16);
+  // Using the YIQ formula to determine perceived brightness.
+  const yiq = (r * 299 + g * 587 + b * 114) / 1000;
+  return yiq >= 128 ? "text-black" : "text-white";
+};
+
+const textColorClass = getTextColorClass(hex);
+const hexValue = hex.startsWith("#") ? hex : `#${hex}`;
+const cleanHex = hex.replace("#", "");
+---
+
+<figure
+  class:list={["colorpalette--", className, textColorClass]}
+  style={`background-color: ${hexValue};`}
+  data-hex={hexValue}
+>
+  <button class="copy--" data-copy-text={cleanHex}
+    ><span>#{cleanHex}</span></button
+  >
+  <button class="copy-- rgb-button" data-copy-text=""
+    ><span>rgb(...)</span></button
+  >
+</figure>
+
+<script>
+  const hexToRgb = (hex: string): string => {
+    const cleanHex = hex.replace("#", "");
+    const r = parseInt(cleanHex.substring(0, 2), 16);
+    const g = parseInt(cleanHex.substring(2, 4), 16);
+    const b = parseInt(cleanHex.substring(4, 6), 16);
+    return `rgb(${r}, ${g}, ${b})`;
+  };
+
+  const initColorPalettes = () => {
+    document.querySelectorAll("figure.colorpalette--").forEach((palette) => {
+      const hex = palette.getAttribute("data-hex");
+      if (!hex) return;
+
+      const rgbButton = palette.querySelector(".rgb-button");
+      if (rgbButton) {
+        const rgbValue = hexToRgb(hex);
+        rgbButton.setAttribute("data-copy-text", rgbValue);
+        const span = rgbButton.querySelector("span");
+        if (span) {
+          span.textContent = rgbValue;
+        }
+      }
+
+      palette.querySelectorAll("button.copy--").forEach((button) => {
+        button.addEventListener("click", (e) => {
+          const target = e.currentTarget as HTMLButtonElement;
+          const text = target.getAttribute("data-copy-text");
+          if (text) {
+            navigator.clipboard.writeText(text).then(() => {
+              const originalText = target.querySelector("span")?.textContent;
+              if (target.querySelector("span")) {
+                target.querySelector("span")!.textContent = "Copied!";
+                setTimeout(() => {
+                  if (target.querySelector("span") && originalText) {
+                    target.querySelector("span")!.textContent = originalText;
+                  }
+                }, 1000);
+              }
+            });
+          }
+        });
+      });
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initColorPalettes);
+  } else {
+    initColorPalettes();
+  }
+</script>
+
+<style>
+  .colorpalette-- {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    min-height: 120px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .colorpalette--:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .colorpalette-- button {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 0.25rem;
+    padding: 0.5rem 1rem;
+    margin: 0.25rem;
+    cursor: pointer;
+    font-family: monospace;
+    font-size: 0.875rem;
+    transition: background 0.2s ease;
+  }
+
+  .colorpalette-- button:hover {
+    background: rgba(255, 255, 255, 0.4);
+  }
+
+  .text-black button {
+    color: #000;
+    background: rgba(0, 0, 0, 0.1);
+    border-color: rgba(0, 0, 0, 0.2);
+  }
+
+  .text-black button:hover {
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  .text-white button {
+    color: #fff;
+  }
+</style>

@@ -1,0 +1,237 @@
+---
+import LayoutSketch from "@/layouts/LayoutSketch.astro";
+import { getFilename } from "@/consts";
+
+const title = "Hari Raya Geometric Card";
+const date = "260323";
+const description = "Parametric equations for crescent moon (Hilal) and Islamic star patterns suitable for pen plotter art";
+
+const get_current_filename = import.meta.url;
+const filename = getFilename(get_current_filename);
+
+const canvas_width = 800;
+const canvas_height = 1000;
+---
+
+<LayoutSketch
+  filename={filename}
+  canvas_width={canvas_width}
+  canvas_height={canvas_height}
+>
+  <Fragment slot="back">
+    <div id="canvas-container"></div>
+  </Fragment>
+
+  <Fragment slot="front">
+    <div class="meta-overlay">
+      <p>{description}</p>
+    </div>
+  </Fragment>
+</LayoutSketch>
+
+<!-- Load p5.js from CDN -->
+<script is:inline src="https://cdn.jsdelivr.net/npm/p5@1.11.0/lib/p5.min.js"></script>
+
+<script is:inline>
+  (function() {
+    const sketch = (p) => {
+      // Configuration
+      const config = {
+      width: 800,
+      height: 1000,
+      moonCenterX: 400,
+      moonCenterY: 300,
+      moonRadiusOuter: 140,
+      moonRadiusInner: 120,
+      moonOffsetX: -30,
+      moonOffsetY: -10,
+      moonRotation: 0.3,
+      starCenterX: 400,
+      starCenterY: 620,
+      starRadius: 120,
+      starPoints: 8,
+      starDepth: 0.38,
+      showTessellation: true,
+      tessellationSize: 50,
+      tessellationGap: 8,
+      tessellationOpacity: 0.1,
+      showGreeting: true,
+      greetingText: "Selamat Hari Raya",
+      greetingSize: 48,
+      greetingY: 880,
+      animate: true,
+      animationSpeed: 0.005,
+      bgColor: "#faf8f5",
+      strokeColor: "#1a1a1a",
+      strokeWeight: 2
+    };
+
+      let time = 0;
+
+      p.setup = () => {
+        p.createCanvas(config.width, config.height);
+        p.background(config.bgColor);
+        p.strokeJoin(p.ROUND);
+        p.strokeCap(p.ROUND);
+      };
+
+      p.draw = () => {
+        p.background(config.bgColor);
+        if (config.animate) time += config.animationSpeed;
+        if (config.showTessellation) drawTessellation();
+        drawCrescentMoon();
+        drawIslamicStar();
+        if (config.showGreeting) drawGreeting();
+      };
+
+      function drawTessellation() {
+        p.push();
+        p.stroke(0, 0, 0, config.tessellationOpacity * 255);
+        p.strokeWeight(1);
+        p.noFill();
+        const cols = Math.ceil(config.width / config.tessellationSize) + 2;
+        const rows = Math.ceil(config.height / (config.tessellationSize * 0.866)) + 2;
+        for (let j = -1; j < rows; j++) {
+          for (let i = -1; i < cols; i++) {
+            const x = i * config.tessellationSize + (j % 2 === 0 ? 0 : config.tessellationSize / 2);
+            const y = j * config.tessellationSize * 0.866;
+            drawHexagon(x, y, config.tessellationSize / 2 - config.tessellationGap / 2);
+            const starSize = (config.tessellationSize / 2 - config.tessellationGap) * 0.35;
+            drawSmallStar(x, y, starSize, 6);
+          }
+        }
+        p.pop();
+      }
+
+      function drawHexagon(cx, cy, radius) {
+        p.push();
+        p.translate(cx, cy);
+        p.beginShape();
+        for (let i = 0; i < 6; i++) {
+          const angle = i * p.PI / 3;
+          p.vertex(p.cos(angle) * radius, p.sin(angle) * radius);
+        }
+        p.endShape(p.CLOSE);
+        p.pop();
+      }
+
+      function drawSmallStar(cx, cy, radius, points) {
+        p.push();
+        p.translate(cx, cy);
+        p.rotate(time * 0.3);
+        p.beginShape();
+        for (let i = 0; i < points * 2; i++) {
+          const angle = i * p.PI / points;
+          const r = (i % 2 === 0) ? radius : radius * 0.4;
+          p.vertex(p.cos(angle) * r, p.sin(angle) * r);
+        }
+        p.endShape(p.CLOSE);
+        p.pop();
+      }
+
+      function drawCrescentMoon() {
+        p.push();
+        p.translate(config.moonCenterX, config.moonCenterY);
+        p.rotate(config.moonRotation);
+        p.stroke(config.strokeColor);
+        p.strokeWeight(config.strokeWeight);
+        p.fill(config.bgColor);
+        const dx = config.moonOffsetX;
+        const dy = config.moonOffsetY;
+        p.beginShape();
+        for (let i = 0; i <= 90; i++) {
+          const t = -p.PI * 0.8 + (p.PI * 1.6) * (i / 90);
+          p.vertex(p.cos(t) * config.moonRadiusOuter, p.sin(t) * config.moonRadiusOuter);
+        }
+        for (let i = 90; i >= 0; i--) {
+          const t = -p.PI * 0.8 + (p.PI * 1.6) * (i / 90);
+          p.vertex(dx + p.cos(t) * config.moonRadiusInner, dy + p.sin(t) * config.moonRadiusInner);
+        }
+        p.endShape(p.CLOSE);
+        p.pop();
+      }
+
+      function drawIslamicStar() {
+        p.push();
+        p.translate(config.starCenterX, config.starCenterY);
+        p.rotate(config.starRotation + time * 0.15);
+        p.stroke(config.strokeColor);
+        p.strokeWeight(config.strokeWeight);
+        p.fill(config.bgColor);
+        p.beginShape();
+        for (let i = 0; i <= 160; i++) {
+          const theta = (i / 160) * p.TWO_PI;
+          const r = config.starRadius * (1 + config.starDepth * p.cos(config.starPoints * theta));
+          p.vertex(r * p.cos(theta), r * p.sin(theta));
+        }
+        p.endShape(p.CLOSE);
+        p.strokeWeight(config.strokeWeight * 0.6);
+        const innerR = config.starRadius * 0.55;
+        for (let k = 0; k < config.starPoints; k++) {
+          const a = (k * p.TWO_PI) / config.starPoints;
+          p.line(0, 0, innerR * p.cos(a), innerR * p.sin(a));
+        }
+        p.pop();
+      }
+
+      function drawGreeting() {
+        p.push();
+        p.translate(config.width / 2, config.greetingY);
+        p.stroke(config.strokeColor);
+        p.strokeWeight(config.strokeWeight);
+        p.noFill();
+        p.textAlign(p.CENTER, p.CENTER);
+        p.textSize(config.greetingSize);
+        p.textFont("Georgia");
+        p.text(config.greetingText.toUpperCase(), 0, 0);
+        p.textSize(config.greetingSize * 0.42);
+        p.text("EID MUBARAK", 0, config.greetingSize * 1.35);
+        p.pop();
+      }
+    };
+
+    const init = () => {
+      const container = document.getElementById('canvas-container');
+      if (container && typeof p5 !== 'undefined') {
+        new p5(sketch, container);
+      } else {
+        setTimeout(init, 50);
+      }
+    };
+
+    init();
+  })();
+</script>
+
+<style is:inline>
+  .meta-overlay {
+    padding: 2rem;
+    color: var(--color-2a);
+    font-family: var(--font-display-alt);
+    max-width: 400px;
+    z-index: 20;
+    pointer-events: none;
+  }
+  
+  #canvas-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f4f1ea;
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+  }
+
+  #canvas-container canvas {
+    box-shadow: 0 20px 60px -10px rgba(0, 0, 0, 0.15);
+    max-width: 100%;
+    height: auto !important;
+  }
+
+  /* Adjust LayoutSketch defaults */
+  main#sketch-frame {
+    background: #f4f1ea !important;
+  }
+</style>

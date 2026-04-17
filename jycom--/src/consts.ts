@@ -19,10 +19,10 @@ export const ASSETS_PATH = {
   // basePath: "/assets",
   // Use symlink path if JOURNAL_BASE_PATH is set (local dev), otherwise use synced content (CI/CD)
   blog: JOURNAL_BASE_PATH
-    ? `${JOURNAL_BASE_PATH}/jycom--`
+    ? `${JOURNAL_BASE_PATH}/blog--`
     : "src/content/blog",
   toolstack: JOURNAL_BASE_PATH
-    ? `${JOURNAL_BASE_PATH}/jycom--/toolstack--`
+    ? `${JOURNAL_BASE_PATH}/blog--/toolstack--`
     : "src/content/toolstack",
   images: "/assets/assets--",
   // logos: "/assets",

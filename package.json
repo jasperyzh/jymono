@@ -10,6 +10,7 @@
     "packages--/*"
   ],
   "scripts": {
+    "dev": "npm run dev:exp & npm run dev:jycom",
     "dev:exp": "npm run dev --workspace=exp",
     "dev:smula": "npm run dev --workspace=sMula--",
     "dev:jycom": "npm run dev --workspace=jy"

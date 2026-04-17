@@ -135,7 +135,7 @@
   }
 
   header {
-    @apply padding--;
+    @apply padding;
   }
 }
 
@@ -146,7 +146,7 @@
     margin-bottom: var(--GRrem);
     box-shadow: var(--shadow--box);
 
-    @apply margin-- padding-- overflow-hidden rounded-3xl border-0;
+    @apply margin padding overflow-hidden rounded-3xl border-0;
 
     /* variant */
     &.card--white,
@@ -308,31 +308,31 @@
   }
 
   .grid-- {
-    @apply grid--;
+    @apply grid grid-cols-1 gap-2;
   }
 
   /* sm, md, lg, xl, 2xl */
   @variant md {
     /* @apply grid-cols-3; */
 
-    .grid--content_sidebar {
-      @apply grid--content_sidebar;
+    .grid--content-sidebar {
+      @apply grid-content-sidebar;
     }
 
-    .grid--sidebar_content {
-      @apply grid--sidebar_content;
+    .grid--sidebar-content {
+      @apply grid-sidebar-content;
     }
 
-    .grid--sidebar_content_sidebar {
-      @apply grid--sidebar_content_sidebar;
+    .grid--sidebar-content-sidebar {
+      @apply grid-sidebar-content-sidebar;
     }
 
     .grid--content {
-      @apply grid--content;
+      @apply grid-content;
     }
 
     .grid--sidebar {
-      @apply grid--sidebar;
+      @apply grid-sidebar;
     }
   }
 
@@ -363,7 +363,7 @@
   }
 
   .page--aside {
-    @apply margin-- padding--;
+    @apply margin padding;
   }
 }
 
@@ -386,48 +386,48 @@
   }
 
   .margin-- {
-    @apply margin--;
+    @apply margin;
   }
 
   .padding-- {
-    @apply padding--;
+    @apply padding;
   }
 }
 
-@utility grid-- {
-  @apply grid grid-cols-1 gap-2;
+@utility grid {
+  @apply grid-cols-1 gap-2;
 }
 
-@utility grid--content_sidebar {
+@utility grid-content-sidebar {
   grid-template-columns: minmax(0, 61.8fr) minmax(0, 38.2fr);
 }
 
-@utility grid--sidebar_content {
+@utility grid-sidebar-content {
   grid-template-columns: minmax(0, 38.2fr) minmax(0, 61.8fr);
 }
 
-@utility grid--sidebar_content_sidebar {
+@utility grid-sidebar-content-sidebar {
   grid-template-columns: minmax(0, 38.2fr) minmax(0, 61.8fr) minmax(0, 38.2fr);
 }
 
-@utility grid--content {
+@utility grid-content {
   width: 61.8%;
   max-width: 1200px;
   /* for example */
 }
 
-@utility grid--sidebar {
+@utility grid-sidebar {
   width: 38.2%;
   max-width: 600px;
   /* for example */
 }
 
-@utility margin-- {
+@utility margin {
   margin-left: calc(var(--spacing-special) / pow(var(--GR), 4));
   margin-right: calc(var(--spacing-special) / pow(var(--GR), 3));
 }
 
-@utility padding-- {
+@utility padding {
   padding-inline: var(--spacing-special);
 }
 
@@ -437,7 +437,7 @@
     /* 5rem */
 
     &>header {
-      @apply margin-- padding--;
+      @apply margin padding;
     }
   }
 }

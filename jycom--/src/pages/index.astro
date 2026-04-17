@@ -10,7 +10,7 @@ import { SITE_CONFIG } from "../consts";
 
   <main>
     <section class="intro">
-      <header>
+      <header class="text-balance">
         <h1>
           <span>Learning.</span>
           <span>Building.</span>
@@ -18,9 +18,16 @@ import { SITE_CONFIG } from "../consts";
         </h1>
 
         <p class="lead">
-          I'm Jasper, a Full-Stack Developer and lifelong learner navigating the
-          intersection of technology, creativity.
+          I'm Jasper, a <span class="text-muted"
+            ><s>Web</s>
+            <s>Full-Stack</s></span
+          > Developer
         </p>
+        <p class="lead">
+          Doing my best at learning and applying technology to make life fun and
+          better around.
+        </p>
+        <p class="lead">Tech, AI, Creativity, Life, anything goes!</p>
       </header>
     </section>
 
@@ -28,7 +35,7 @@ import { SITE_CONFIG } from "../consts";
 
     <section id="what-you-ll-find-here" class="container">
       <div class="card-- texture-- card--2a">
-        <h2>What You'll Find Here</h2>
+        <h2 class="h4"">What You'll Find Here</h2>
         <p class="text-balance">
           Here is where I share my professional portfolio, experiments, and
           reflections on my craft.
@@ -58,18 +65,10 @@ import { SITE_CONFIG } from "../consts";
             </p>
           </div>
 
-          <div class="card-- texture-- card--milk dark:card--red">
-            <Icon name="bi:briefcase" class="text-4xl mb-2 text-yellow" />
-            <h3>Portfolio</h3>
-            <p>
-              A curated selection of professional full-stack web development
-              projects and impactful solutions I've built.
-            </p>
-          </div>
         </div>
       </div>
     </section>
-
+<!-- 
     <hr class="spacer" />
 
     <section id="contact" class="container">
@@ -83,6 +82,6 @@ import { SITE_CONFIG } from "../consts";
           >Send Me a Message
         </a>
       </div>
-    </section>
+    </section> -->
   </main>
 </Layout>

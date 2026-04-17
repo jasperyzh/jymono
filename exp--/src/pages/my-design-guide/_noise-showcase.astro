@@ -1,0 +1,296 @@
+---
+// JY Noise System Showcase
+// Comprehensive demonstration of the noise texture system
+import { CopyCode } from "@jy/components";
+
+const noiseVariants = [
+  {
+    id: "noise-subtle",
+    title: "Subtle Noise",
+    class: "noise-- noise--subtle",
+    bgClass: "bg-blue",
+    description:
+      "Very light texture, ideal for cards and content areas where readability is priority.",
+    code: `<div class="noise-- noise--subtle">...</div>`,
+    useCase: "Cards, content boxes, sections with text",
+  },
+  {
+    id: "noise-medium",
+    title: "Medium Noise (Default)",
+    class: "noise-- noise--medium",
+    bgClass: "bg-blue",
+    description:
+      "Balanced texture that adds depth without overwhelming. The sweet spot for most applications.",
+    code: `<div class="noise--">...</div>`,
+    useCase: "Hero sections, featured content",
+  },
+  {
+    id: "noise-strong",
+    title: "Strong Noise",
+    class: "noise-- noise--strong",
+    bgClass: "bg-blue",
+    description:
+      "Bold texture for dramatic effect. Best used sparingly on large impact areas.",
+    code: `<div class="noise-- noise--strong">...</div>`,
+    useCase: "Hero backgrounds, accent sections",
+  },
+];
+
+const contextModifiers = [
+  {
+    id: "dark-context",
+    title: "Dark Background",
+    class: "noise-- noise--dark",
+    bgClass: "bg-black text-milk",
+    description:
+      "Screen blend mode creates a subtle grain lift on dark backgrounds. Signature JY style.",
+    code: `<div class="bg-black noise-- noise--dark">...</div>`,
+    useCase: "Dark sections, night mode, dramatic content",
+  },
+  {
+    id: "light-context",
+    title: "Light Background",
+    class: "noise-- noise--light",
+    bgClass: "bg-milk text-2a",
+    description:
+      "Multiply blend with reduced opacity - adds texture without darkening.",
+    code: `<div class="bg-milk noise-- noise--light">...</div>`,
+    useCase: "Cards on light backgrounds, paper-like textures",
+  },
+  {
+    id: "auto-context",
+    title: "Auto-Adaptive",
+    class: "noise--",
+    bgClass: "bg-red",
+    description:
+      "Uses soft-light blend by default. Automatically detects colored backgrounds.",
+    code: `<div class="bg-red noise--">...</div>`,
+    useCase: "Colored sections, brand color backgrounds",
+  },
+];
+
+const animatedVariants = [
+  {
+    id: "signature",
+    title: "JY Signature (Breathing)",
+    class: "noise-- noise--signature",
+    bgClass: "bg-2a text-milk",
+    description:
+      "Subtle pulsing animation - the JY trademark. Feels alive without being distracting.",
+    code: `<div class="noise-- noise--signature">...</div>`,
+    useCase: "Hero sections, landing pages, brand moments",
+  },
+  {
+    id: "film",
+    title: "Film Grain",
+    class: "noise-- noise--film",
+    bgClass: "bg-black text-milk",
+    description:
+      "Rapid noise shifting creates authentic film grain effect. High energy.",
+    code: `<div class="noise-- noise--film">...</div>`,
+    useCase: "Cinematic content, photography portfolios",
+  },
+  {
+    id: "journey",
+    title: "Journey Flow",
+    class: "noise-- noise--journey",
+    bgClass: "bg-2a text-milk",
+    description: "Slow diagonal movement suggests progress and forward motion.",
+    code: `<div class="noise-- noise--journey">...</div>`,
+    useCase: "Timeline sections, process flows, about pages",
+  },
+];
+
+const fullImplementation = `
+<!-- Basic usage -->
+<section class="noise--">
+  <h2>Content with texture</h2>
+</section>
+
+<!-- Dark background -->
+<section class="bg-black noise-- noise--dark">
+  <h2>Dark with lift</h2>
+</section>
+
+<!-- JY Signature breathing texture -->
+<section class="bg-2a noise-- noise--signature">
+  <h2>Living texture</h2>
+</section>
+
+<!-- Combined: subtle texture on card -->
+<article class="card-- bg-milk noise-- noise--light noise--subtle">
+  <h3>Subtle card</h3>
+  <p>Text remains perfectly readable.</p>
+</article>
+`;
+---
+
+<section id="jy-noise-system" class="container py-16">
+  <header class="mb-12">
+    <h2>JY Noise System v2</h2>
+    <p class="lead">
+      A signature texture system for the JY brand. Subtle, performant, and
+      uniquely yours.
+    </p>
+  </header>
+
+  <!-- Quick Start -->
+  <div class="card-- bg-greylight mb-12">
+    <h3>Quick Start</h3>
+    <p>
+      Add the <code>.noise--</code> class to any element. That's it.
+    </p>
+    <CopyCode
+      code={`<div class="noise--">Your content here</div>`}
+      language="html"
+    />
+  </div>
+
+  <!-- Intensity Variations -->
+  <div class="mb-16">
+    <h3 class="mb-8">Intensity Levels</h3>
+    <p class="mb-6">
+      Control texture strength with modifier classes. Default is medium.
+    </p>
+
+    <div class="grid_ md:grid-cols-3 gap-6">
+      {
+        noiseVariants.map((variant) => (
+          <div class="card-- flex flex-col">
+            <div
+              class={`card-- card--sample aspect-video ${variant.bgClass} ${variant.class} flex items-center justify-center text-milk`}
+            >
+              <span class="text-2xl font-bold">{variant.title}</span>
+            </div>
+            <div class="pt-4 flex-1 flex flex-col">
+              <h4>{variant.title}</h4>
+              <p class="text-sm flex-1">{variant.description}</p>
+              <CopyCode code={variant.code} language="html" />
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Context-Aware Blend Modes -->
+  <div class="mb-16">
+    <h3 class="mb-8">Context-Aware Blend Modes</h3>
+    <p class="mb-6">
+      Different blend modes automatically or manually selected for optimal
+      appearance on any background.
+    </p>
+
+    <div class="grid_ md:grid-cols-3 gap-6">
+      {
+        contextModifiers.map((variant) => (
+          <div class="card-- flex flex-col">
+            <div
+              class={`card-- card--sample aspect-video ${variant.bgClass} ${variant.class} flex items-center justify-center`}
+            >
+              <span class="text-2xl font-bold">{variant.title}</span>
+            </div>
+            <div class="pt-4 flex-1 flex flex-col">
+              <h4>{variant.title}</h4>
+              <p class="text-sm flex-1">{variant.description}</p>
+              <CopyCode code={variant.code} language="html" />
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Signature Animations -->
+  <div class="mb-16">
+    <h3 class="mb-8">JY Signature Animations</h3>
+    <p class="mb-6">
+      These animated variants are the JY trademark. Subtle, meaningful motion
+      that feels alive.
+    </p>
+    <p class="text-sm text-grey mb-6">
+      <strong>Note:</strong> Respects <code>prefers-reduced-motion</code> -{" "}
+      animations will pause for users who prefer reduced motion.
+    </p>
+
+    <div class="grid_ md:grid-cols-3 gap-6">
+      {
+        animatedVariants.map((variant) => (
+          <div class="card-- flex flex-col">
+            <div
+              class={`card-- card--sample aspect-video ${variant.bgClass} ${variant.class} flex items-center justify-center`}
+            >
+              <span class="text-2xl font-bold">{variant.title}</span>
+            </div>
+            <div class="pt-4 flex-1 flex flex-col">
+              <h4>{variant.title}</h4>
+              <p class="text-sm flex-1">{variant.description}</p>
+              <span class="text-xs text-grey mb-2">
+                Best for: {variant.useCase}
+              </span>
+              <CopyCode code={variant.code} language="html" />
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Full Implementation Reference -->
+  <div class="mb-16">
+    <h3 class="mb-8">Full Implementation Reference</h3>
+
+    <div class="grid_ lg:grid-cols-2 gap-8">
+      <div class="card-- bg-yellow">
+        <h4>CSS Variables</h4>
+        <p class="text-sm mb-4">
+          Customize globally by overriding CSS custom properties:
+        </p>
+        <CopyCode
+          code={`:root {
+  --jy-noise-url: url(/assets/noise--.png);
+  --jy-noise-size: 256px;
+  --jy-noise-opacity: 0.2;
+  --jy-noise-blend: overlay;
+}`}
+          language="css"
+        />
+      </div>
+
+      <div class="card-- bg-greylight">
+        <h4>Complete Usage Examples</h4>
+        <p class="text-sm mb-4">Common patterns for different contexts:</p>
+        <CopyCode code={fullImplementation} language="html" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Performance Notes -->
+  <div class="card-- bg-green text-2a">
+    <h3>Performance Notes</h3>
+    <ul class="list-disc list-inside space-y-2 text-sm">
+      <li>PNG is pre-optimized 256x256 tile for fast repeat rendering</li>
+      <li><code>transform: translateZ(0)</code> enables GPU acceleration</li>
+      <li><code>will-change</code> hints optimize animation performance</li>
+      <li>Animations respect <code>prefers-reduced-motion</code></li>
+      <li>Texture disabled in high-contrast mode for accessibility</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid_ {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .md\:grid-cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .lg\:grid-cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

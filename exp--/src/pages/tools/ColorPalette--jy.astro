@@ -1,0 +1,31 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ColorPalette from "../../components/ColorPalette.astro";
+
+const colors = [
+  "#FF6B6B", "#4ECDC4", "#45B7D1", "#FFA07A", "#98D8C8",
+  "#F7DC6F", "#BB8FCE", "#85C1E2", "#F8B500", "#6C5CE7"
+];
+---
+
+<Layout title="Color Palette Tool">
+  <main class="container mx-auto py-16 px-4">
+    <header class="text-center mb-12">
+      <h1 class="text-4xl font-bold mb-2 h1">Color Palette</h1>
+      <p class="text-gray-600">Click on any color to copy its HEX or RGB code.</p>
+    </header>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+      {colors.map(color => (
+        <ColorPalette hex={color} />
+      ))}
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+</style>

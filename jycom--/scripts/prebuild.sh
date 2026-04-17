@@ -28,16 +28,15 @@
 ################################################################################
 
 # Use JOURNAL_BASE_PATH env var or default to local path
-JOURNAL_BASE_PATH="${JOURNAL_BASE_PATH:-/home/matsu/Documents/Journal__}"
-JOURNAL_JYCOM="${JOURNAL_BASE_PATH}/jycom--"
+JOURNAL_BASE_PATH="${JOURNAL_BASE_PATH:-/home/matsu/Desktop/Vault__}"
 
-OBSIDIAN_ASSETS="${JOURNAL_JYCOM}/assets--"
+OBSIDIAN_ASSETS="${JOURNAL_BASE_PATH}/assets"
 REPO_ASSETS="public/assets/assets--"
 
-OBSIDIAN_BLOG="${JOURNAL_JYCOM}"
+OBSIDIAN_BLOG="${JOURNAL_BASE_PATH}/blog--"
 REPO_BLOG="src/content/blog"
 
-OBSIDIAN_TOOLSTACK="${JOURNAL_JYCOM}/toolstack--"
+OBSIDIAN_TOOLSTACK="${JOURNAL_BASE_PATH}/blog--/toolstack--"
 REPO_TOOLSTACK="src/content/toolstack"
 
 # Function to sync a directory
