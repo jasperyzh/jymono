@@ -1,0 +1,75 @@
+/**
+ * Pi Design System — Main Entry
+ * 
+ * Architecture:
+ *   Tailwind v4 (utility engine) → Starwind (component layer) → Theme (visual identity)
+ * 
+ * Usage:
+ *   @import "@pi/styles";                    // Full system
+ *   @import "@pi/styles/starwind";           // Tailwind + Starwind only
+ *   @import "@pi/styles/themes/brand";       // Tailwind + Starwind + Brand theme
+ *   @import "@pi/styles/themes/twentytwentyfour"; // Tailwind + Starwind + WP Bressel theme
+ * 
+ * To swap Starwind for Bootstrap:
+ *   1. Replace starwind/ directory with bootstrap/
+ *   2. Keep tailwind/ config unchanged
+ *   3. Themes still work — they only define CSS variables + overrides
+ */
+
+/* ── Tailwind v4 Engine ── */
+@import "tailwindcss";
+
+/* ── Animation Primitives ── */
+@import "tw-animate-css";
+
+/* ── Starwind Component Layer ── */
+@import "starwind/components/buttons.css";
+@import "starwind/components/cards.css";
+@import "starwind/components/tabs.css";
+@import "starwind/components/modals.css";
+@import "starwind/components/forms.css";
+@import "starwind/components/navigation.css";
+
+/* ── Design Tokens (single source of truth) ── */
+@theme {
+  /* Neutral palette — accessible, timeless */
+  --color-sw-neutral-50: #fafafa;
+  --color-sw-neutral-100: #f5f5f5;
+  --color-sw-neutral-200: #e5e5e5;
+  --color-sw-neutral-300: #d4d4d4;
+  --color-sw-neutral-400: #a3a3a3;
+  --color-sw-neutral-500: #737373;
+  --color-sw-neutral-600: #525252;
+  --color-sw-neutral-700: #404040;
+  --color-sw-neutral-800: #262626;
+  --color-sw-neutral-900: #171717;
+  --color-sw-neutral-950: #0a0a0a;
+
+  /* Accent */
+  --color-sw-primary: #ff4057;
+  --color-sw-primary-hover: #ff6070;
+
+  /* Semantic */
+  --color-sw-success: #4caf50;
+  --color-sw-warning: #ff9800;
+  --color-sw-error: #f44336;
+  --color-sw-info: #2196f3;
+
+  /* Spacing */
+  --spacing-sw-xs: 0.25rem;
+  --spacing-sw-sm: 0.5rem;
+  --spacing-sw-md: 1rem;
+  --spacing-sw-lg: 1.5rem;
+  --spacing-sw-xl: 2rem;
+  --spacing-sw-2xl: 3rem;
+
+  /* Radius */
+  --radius-sw-sm: 4px;
+  --radius-sw-md: 6px;
+  --radius-sw-lg: 10px;
+  --radius-sw-xl: 16px;
+}
+
+/* ── Theme Overlays ── */
+@import "themes/brand/brand.css";
+@import "themes/twentytwentyfour/wpf-bressel.css";

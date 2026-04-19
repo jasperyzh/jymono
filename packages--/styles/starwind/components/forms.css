@@ -1,0 +1,26 @@
+/** Starwind CSS — Forms */
+.sw-input {
+  display: block;
+  width: 100%;
+  padding: var(--spacing-sw-sm) var(--spacing-sw-md);
+  font-family: var(--font-family-sw-sans);
+  font-size: 14px;
+  color: var(--color-sw-neutral-200);
+  background: var(--color-sw-neutral-900);
+  border: 1px solid var(--color-sw-neutral-700);
+  border-radius: var(--radius-sw-md);
+  transition: border-color 150ms, box-shadow 150ms;
+}
+.sw-input:focus {
+  outline: none;
+  border-color: var(--color-sw-primary);
+  box-shadow: 0 0 0 1px var(--color-sw-primary);
+}
+.sw-label {
+  display: block;
+  font-family: var(--font-family-sw-sans);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: var(--spacing-sw-xs);
+  color: var(--color-sw-neutral-300);
+}

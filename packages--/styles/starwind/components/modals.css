@@ -1,0 +1,20 @@
+/** Starwind CSS — Modals */
+.sw-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+.sw-modal-content {
+  background: var(--color-sw-neutral-900);
+  border: 1px solid var(--color-sw-neutral-800);
+  border-radius: var(--radius-sw-lg);
+  padding: var(--spacing-sw-xl);
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}

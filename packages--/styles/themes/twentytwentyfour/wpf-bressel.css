@@ -1,0 +1,13 @@
+/** 
+ * WPF Bressel Theme Overlay 
+ * High performance, aggressive styling (red accents, sharp edges).
+ */
+@theme {
+  --color-sw-primary: #ff1c00;
+  --color-sw-primary-hover: #ff331a;
+  --font-family-sw-sans: "Oswald", "Helvetica", sans-serif;
+  --radius-sw-sm: 0px;
+  --radius-sw-md: 0px;
+  --radius-sw-lg: 0px;
+  --radius-sw-xl: 0px;
+}

@@ -1,0 +1,19 @@
+/** Starwind CSS — Navigation */
+.sw-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sw-lg);
+  padding: var(--spacing-sw-md) var(--spacing-sw-xl);
+  border-bottom: 1px solid var(--color-sw-neutral-800);
+  background: var(--color-sw-neutral-950);
+}
+.sw-nav-link {
+  color: var(--color-sw-neutral-400);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 150ms;
+}
+.sw-nav-link:hover, .sw-nav-link.active {
+  color: var(--color-sw-neutral-100);
+}

@@ -1,0 +1,11 @@
+/** 
+ * Brand Theme Overlay 
+ * Overrides the default Tailwind/Starwind tokens to inject timeless piconica styling.
+ */
+@theme {
+  --color-sw-primary: #000;
+  --color-sw-primary-hover: #333;
+  --color-sw-neutral-900: #1a1a1a;
+  --radius-sw-md: 2px;
+  --radius-sw-lg: 4px;
+}
