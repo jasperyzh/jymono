@@ -44,3 +44,14 @@ export function formatDateYYMMDD(date: Date | null | undefined): string {
   
   return `${year}${month}${day}`;
 }
+/**
+ * Formats a Date object into ISO date string (e.g., '2025-02-17').
+ * @param date The Date object to format.
+ * @returns An ISO date string if the date is valid, otherwise an empty string.
+ */
+export function formatDateISO(date: Date | null | undefined): string {
+  if (!date || !(date instanceof Date) || isNaN(date.valueOf())) {
+    return "";
+  }
+  return date.toISOString().split("T")[0];
+}
